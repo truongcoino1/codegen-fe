@@ -10,7 +10,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { apiKeys } from '../query-keys';
 import type * as Types from '../types/estimates';
 
@@ -25,22 +25,22 @@ type ErrorType = {
  * 
  */
 export function usePostestimatesseed(
-  options?: UseMutationOptions<Types.PostestimatesseedResponse, ErrorType, Types.PostestimatesseedBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.any>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatesseedResponse, ErrorType, Types.PostestimatesseedBody>({
-    mutationFn: async (body: Types.PostestimatesseedBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.any) => {
       const { data, error } = await apiClient.POST('/Estimates/Seed', { body });
       if (error) throw error;
-      return data as Types.PostestimatesseedResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.any>>;
 }
 
 /**
@@ -48,22 +48,22 @@ export function usePostestimatesseed(
  * 
  */
 export function usePostestimatessearch(
-  options?: UseMutationOptions<Types.PostestimatessearchResponse, ErrorType, Types.PostestimatessearchBody>
+  options?: UseMutationOptions<Types.EstimateReducedDtoPagedResultApiResponse, ErrorType, Types.EstimateSearchDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatessearchResponse, ErrorType, Types.PostestimatessearchBody>({
-    mutationFn: async (body: Types.PostestimatessearchBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateSearchDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Search', { body });
       if (error) throw error;
-      return data as Types.PostestimatessearchResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateReducedDtoPagedResultApiResponse, ErrorType, Types.EstimateSearchDto>>;
 }
 
 /**
@@ -72,19 +72,19 @@ export function usePostestimatessearch(
  */
 export function useGetestimates(
   { estimateId }: { estimateId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetestimatesResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.EstimateCrudDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetestimatesResponse>({
+  return useQuery({
     queryKey: apiKeys.estimates?.detail ? apiKeys.estimates.detail(estimateId) : ['api', '/Estimates/{estimateId}', { estimateId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Estimates/{estimateId}', {
         params: { path: { estimateId } },
       });
       if (error) throw error;
-      return data as Types.GetestimatesResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.EstimateCrudDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -93,19 +93,19 @@ export function useGetestimates(
  */
 export function useGetestimatesversions(
   { estimateId }: { estimateId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetestimatesversionsResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.EstimateVersionDtoListApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetestimatesversionsResponse>({
+  return useQuery({
     queryKey: apiKeys.estimates?.detail ? apiKeys.estimates.detail(estimateId) : ['api', '/Estimates/{estimateId}/Versions', { estimateId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Estimates/{estimateId}/Versions', {
         params: { path: { estimateId } },
       });
       if (error) throw error;
-      return data as Types.GetestimatesversionsResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.EstimateVersionDtoListApiResponse, ErrorType>>;
 }
 
 /**
@@ -113,22 +113,22 @@ export function useGetestimatesversions(
  * 
  */
 export function usePostestimatescalculate(
-  options?: UseMutationOptions<Types.PostestimatescalculateResponse, ErrorType, Types.PostestimatescalculateBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatescalculateResponse, ErrorType, Types.PostestimatescalculateBody>({
-    mutationFn: async (body: Types.PostestimatescalculateBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Calculate', { body });
       if (error) throw error;
-      return data as Types.PostestimatescalculateResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -136,22 +136,22 @@ export function usePostestimatescalculate(
  * 
  */
 export function usePostestimatescalculatenorecaldistance(
-  options?: UseMutationOptions<Types.PostestimatescalculatenorecaldistanceResponse, ErrorType, Types.PostestimatescalculatenorecaldistanceBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatescalculatenorecaldistanceResponse, ErrorType, Types.PostestimatescalculatenorecaldistanceBody>({
-    mutationFn: async (body: Types.PostestimatescalculatenorecaldistanceBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Calculate/NoRecalDistance', { body });
       if (error) throw error;
-      return data as Types.PostestimatescalculatenorecaldistanceResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -159,22 +159,22 @@ export function usePostestimatescalculatenorecaldistance(
  * 
  */
 export function usePostestimatescalculatetco(
-  options?: UseMutationOptions<Types.PostestimatescalculatetcoResponse, ErrorType, Types.PostestimatescalculatetcoBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatescalculatetcoResponse, ErrorType, Types.PostestimatescalculatetcoBody>({
-    mutationFn: async (body: Types.PostestimatescalculatetcoBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Calculate/Tco', { body });
       if (error) throw error;
-      return data as Types.PostestimatescalculatetcoResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -182,22 +182,22 @@ export function usePostestimatescalculatetco(
  * 
  */
 export function usePostestimatescalculatetconorecaldistance(
-  options?: UseMutationOptions<Types.PostestimatescalculatetconorecaldistanceResponse, ErrorType, Types.PostestimatescalculatetconorecaldistanceBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatescalculatetconorecaldistanceResponse, ErrorType, Types.PostestimatescalculatetconorecaldistanceBody>({
-    mutationFn: async (body: Types.PostestimatescalculatetconorecaldistanceBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Calculate/Tco/NoRecalDistance', { body });
       if (error) throw error;
-      return data as Types.PostestimatescalculatetconorecaldistanceResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -205,22 +205,22 @@ export function usePostestimatescalculatetconorecaldistance(
  * 
  */
 export function usePostestimatescalculateshortestroute(
-  options?: UseMutationOptions<Types.PostestimatescalculateshortestrouteResponse, ErrorType, Types.PostestimatescalculateshortestrouteBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatescalculateshortestrouteResponse, ErrorType, Types.PostestimatescalculateshortestrouteBody>({
-    mutationFn: async (body: Types.PostestimatescalculateshortestrouteBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Calculate/ShortestRoute', { body });
       if (error) throw error;
-      return data as Types.PostestimatescalculateshortestrouteResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -228,22 +228,22 @@ export function usePostestimatescalculateshortestroute(
  * 
  */
 export function usePostestimatescalculateoptimalroute(
-  options?: UseMutationOptions<Types.PostestimatescalculateoptimalrouteResponse, ErrorType, Types.PostestimatescalculateoptimalrouteBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatescalculateoptimalrouteResponse, ErrorType, Types.PostestimatescalculateoptimalrouteBody>({
-    mutationFn: async (body: Types.PostestimatescalculateoptimalrouteBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Calculate/OptimalRoute', { body });
       if (error) throw error;
-      return data as Types.PostestimatescalculateoptimalrouteResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -251,22 +251,22 @@ export function usePostestimatescalculateoptimalroute(
  * 
  */
 export function usePostestimatescalculateoptimalspeed(
-  options?: UseMutationOptions<Types.PostestimatescalculateoptimalspeedResponse, ErrorType, Types.PostestimatescalculateoptimalspeedBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatescalculateoptimalspeedResponse, ErrorType, Types.PostestimatescalculateoptimalspeedBody>({
-    mutationFn: async (body: Types.PostestimatescalculateoptimalspeedBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Calculate/OptimalSpeed', { body });
       if (error) throw error;
-      return data as Types.PostestimatescalculateoptimalspeedResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -274,22 +274,22 @@ export function usePostestimatescalculateoptimalspeed(
  * 
  */
 export function usePostestimatescalculateoptimalspeedtce(
-  options?: UseMutationOptions<Types.PostestimatescalculateoptimalspeedtceResponse, ErrorType, Types.PostestimatescalculateoptimalspeedtceBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatescalculateoptimalspeedtceResponse, ErrorType, Types.PostestimatescalculateoptimalspeedtceBody>({
-    mutationFn: async (body: Types.PostestimatescalculateoptimalspeedtceBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Calculate/OptimalSpeed/Tce', { body });
       if (error) throw error;
-      return data as Types.PostestimatescalculateoptimalspeedtceResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -297,22 +297,22 @@ export function usePostestimatescalculateoptimalspeedtce(
  * 
  */
 export function usePostestimatescalculateoptimalspeedprofit(
-  options?: UseMutationOptions<Types.PostestimatescalculateoptimalspeedprofitResponse, ErrorType, Types.PostestimatescalculateoptimalspeedprofitBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatescalculateoptimalspeedprofitResponse, ErrorType, Types.PostestimatescalculateoptimalspeedprofitBody>({
-    mutationFn: async (body: Types.PostestimatescalculateoptimalspeedprofitBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Calculate/OptimalSpeed/Profit', { body });
       if (error) throw error;
-      return data as Types.PostestimatescalculateoptimalspeedprofitResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -320,22 +320,22 @@ export function usePostestimatescalculateoptimalspeedprofit(
  * 
  */
 export function usePostestimatescalculatefromdailypl(
-  options?: UseMutationOptions<Types.PostestimatescalculatefromdailyplResponse, ErrorType, Types.PostestimatescalculatefromdailyplBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatescalculatefromdailyplResponse, ErrorType, Types.PostestimatescalculatefromdailyplBody>({
-    mutationFn: async (body: Types.PostestimatescalculatefromdailyplBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Calculate/FromDailyPL', { body });
       if (error) throw error;
-      return data as Types.PostestimatescalculatefromdailyplResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -343,22 +343,22 @@ export function usePostestimatescalculatefromdailypl(
  * 
  */
 export function usePostestimatescalculatefromtce(
-  options?: UseMutationOptions<Types.PostestimatescalculatefromtceResponse, ErrorType, Types.PostestimatescalculatefromtceBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatescalculatefromtceResponse, ErrorType, Types.PostestimatescalculatefromtceBody>({
-    mutationFn: async (body: Types.PostestimatescalculatefromtceBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Calculate/FromTce', { body });
       if (error) throw error;
-      return data as Types.PostestimatescalculatefromtceResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -366,22 +366,22 @@ export function usePostestimatescalculatefromtce(
  * 
  */
 export function usePostestimatescalculatefromtotalpl(
-  options?: UseMutationOptions<Types.PostestimatescalculatefromtotalplResponse, ErrorType, Types.PostestimatescalculatefromtotalplBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatescalculatefromtotalplResponse, ErrorType, Types.PostestimatescalculatefromtotalplBody>({
-    mutationFn: async (body: Types.PostestimatescalculatefromtotalplBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Calculate/FromTotalPL', { body });
       if (error) throw error;
-      return data as Types.PostestimatescalculatefromtotalplResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -389,22 +389,22 @@ export function usePostestimatescalculatefromtotalpl(
  * 
  */
 export function usePostestimatescalculatefromvessel(
-  options?: UseMutationOptions<Types.PostestimatescalculatefromvesselResponse, ErrorType, Types.PostestimatescalculatefromvesselBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatescalculatefromvesselResponse, ErrorType, Types.PostestimatescalculatefromvesselBody>({
-    mutationFn: async (body: Types.PostestimatescalculatefromvesselBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Calculate/FromVessel', { body });
       if (error) throw error;
-      return data as Types.PostestimatescalculatefromvesselResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -412,22 +412,22 @@ export function usePostestimatescalculatefromvessel(
  * 
  */
 export function usePostestimatescreate(
-  options?: UseMutationOptions<Types.PostestimatescreateResponse, ErrorType, Types.PostestimatescreateBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatescreateResponse, ErrorType, Types.PostestimatescreateBody>({
-    mutationFn: async (body: Types.PostestimatescreateBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Create', { body });
       if (error) throw error;
-      return data as Types.PostestimatescreateResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -435,22 +435,22 @@ export function usePostestimatescreate(
  * 
  */
 export function usePostestimatesduplicate(
-  options?: UseMutationOptions<Types.PostestimatesduplicateResponse, ErrorType, Types.PostestimatesduplicateBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatesduplicateResponse, ErrorType, Types.PostestimatesduplicateBody>({
-    mutationFn: async (body: Types.PostestimatesduplicateBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Duplicate', { body });
       if (error) throw error;
-      return data as Types.PostestimatesduplicateResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -458,22 +458,22 @@ export function usePostestimatesduplicate(
  * 
  */
 export function usePostestimatescreatetco(
-  options?: UseMutationOptions<Types.PostestimatescreatetcoResponse, ErrorType, Types.PostestimatescreatetcoBody>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatescreatetcoResponse, ErrorType, Types.PostestimatescreatetcoBody>({
-    mutationFn: async (body: Types.PostestimatescreatetcoBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/Estimates/Create/Tco', { body });
       if (error) throw error;
-      return data as Types.PostestimatescreatetcoResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateCrudDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -482,19 +482,19 @@ export function usePostestimatescreatetco(
  */
 export function useGetestimatestco(
   { estimateId }: { estimateId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetestimatestcoResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.EstimateCrudDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetestimatestcoResponse>({
+  return useQuery({
     queryKey: apiKeys.estimates?.detail ? apiKeys.estimates.detail(estimateId) : ['api', '/Estimates/{estimateId}/Tco', { estimateId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Estimates/{estimateId}/Tco', {
         params: { path: { estimateId } },
       });
       if (error) throw error;
-      return data as Types.GetestimatestcoResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.EstimateCrudDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -502,18 +502,18 @@ export function useGetestimatestco(
  * 
  */
 export function useGetestimatesgetconsumption(
-  params?: Types.GetestimatesgetconsumptionParams,
-  options?: Omit<UseQueryOptions<Types.GetestimatesgetconsumptionResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  params?: Record<string, any>,
+  options?: Omit<UseQueryOptions<Types.ConsumptionRateDtoListApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetestimatesgetconsumptionResponse>({
+  return useQuery({
     queryKey: apiKeys.estimates?.list ? apiKeys.estimates.list(params) : ['api', '/Estimates/GetConsumption', params],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Estimates/GetConsumption', params ? { params } : undefined);
       if (error) throw error;
-      return data as Types.GetestimatesgetconsumptionResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.ConsumptionRateDtoListApiResponse, ErrorType>>;
 }
 
 /**
@@ -521,22 +521,22 @@ export function useGetestimatesgetconsumption(
  * 
  */
 export function usePostestimatesitineraryroute(
-  options?: UseMutationOptions<Types.PostestimatesitineraryrouteResponse, ErrorType, Types.PostestimatesitineraryrouteBody>
+  options?: UseMutationOptions<Types.DataLoyRoutesDtoListApiResponse, ErrorType, Types.ItineraryRouteDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatesitineraryrouteResponse, ErrorType, Types.PostestimatesitineraryrouteBody>({
-    mutationFn: async (body: Types.PostestimatesitineraryrouteBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.ItineraryRouteDto) => {
       const { data, error } = await apiClient.POST('/Estimates/ItineraryRoute', { body });
       if (error) throw error;
-      return data as Types.PostestimatesitineraryrouteResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.DataLoyRoutesDtoListApiResponse, ErrorType, Types.ItineraryRouteDto>>;
 }
 
 /**
@@ -544,22 +544,22 @@ export function usePostestimatesitineraryroute(
  * 
  */
 export function usePostestimatesitinerarysyncactivities(
-  options?: UseMutationOptions<Types.PostestimatesitinerarysyncactivitiesResponse, ErrorType, Types.PostestimatesitinerarysyncactivitiesBody>
+  options?: UseMutationOptions<Types.IteneraryActivityDto, ErrorType, Types.IteneraryActivityDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimatesitinerarysyncactivitiesResponse, ErrorType, Types.PostestimatesitinerarysyncactivitiesBody>({
-    mutationFn: async (body: Types.PostestimatesitinerarysyncactivitiesBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.IteneraryActivityDto) => {
       const { data, error } = await apiClient.POST('/Estimates/itinerary/{itineraryId}/SyncActivities', { body });
       if (error) throw error;
-      return data as Types.PostestimatesitinerarysyncactivitiesResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.IteneraryActivityDto, ErrorType, Types.IteneraryActivityDto>>;
 }
 
 /**
@@ -567,18 +567,18 @@ export function usePostestimatesitinerarysyncactivities(
  * 
  */
 export function usePutestimatescreatevoyagevalidation(
-  options?: UseMutationOptions<Types.PutestimatescreatevoyagevalidationResponse, ErrorType, { estimateId: string | number, body: Types.PutestimatescreatevoyagevalidationBody }>
+  options?: UseMutationOptions<Types.ValidationResultApiResponse, ErrorType, { estimateId: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutestimatescreatevoyagevalidationResponse, ErrorType, { estimateId: string | number, body: Types.PutestimatescreatevoyagevalidationBody }>({
+  return useMutation({
     mutationFn: async ({ estimateId, body }) => {
       const { data, error } = await apiClient.PUT('/Estimates/{estimateId}/CreateVoyageValidation', {
         params: { path: { estimateId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutestimatescreatevoyagevalidationResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });
@@ -593,18 +593,18 @@ export function usePutestimatescreatevoyagevalidation(
  * 
  */
 export function usePutestimatesoverwritebyid(
-  options?: UseMutationOptions<Types.PutestimatesoverwritebyidResponse, ErrorType, { estimateId: string | number, body: Types.PutestimatesoverwritebyidBody }>
+  options?: UseMutationOptions<Types.EstimateCrudDtoApiResponse, ErrorType, { estimateId: string | number, body: Types.EstimateCrudDto }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutestimatesoverwritebyidResponse, ErrorType, { estimateId: string | number, body: Types.PutestimatesoverwritebyidBody }>({
+  return useMutation({
     mutationFn: async ({ estimateId, body }) => {
       const { data, error } = await apiClient.PUT('/Estimates/OverwriteById/{estimateId}', {
         params: { path: { estimateId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutestimatesoverwritebyidResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimates?.all ? apiKeys.estimates.all() : ['api', 'Estimates'] });

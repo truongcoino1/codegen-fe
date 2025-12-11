@@ -10,7 +10,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { apiKeys } from '../query-keys';
 import type * as Types from '../types/estimateshipments';
 
@@ -25,20 +25,20 @@ type ErrorType = {
  * 
  */
 export function usePostestimateshipmentssearch(
-  options?: UseMutationOptions<Types.PostestimateshipmentssearchResponse, ErrorType, Types.PostestimateshipmentssearchBody>
+  options?: UseMutationOptions<Types.EstimateShipmentDtoPagedResultApiResponse, ErrorType, Types.BaseSearch>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostestimateshipmentssearchResponse, ErrorType, Types.PostestimateshipmentssearchBody>({
-    mutationFn: async (body: Types.PostestimateshipmentssearchBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.BaseSearch) => {
       const { data, error } = await apiClient.POST('/EstimateShipments/Search', { body });
       if (error) throw error;
-      return data as Types.PostestimateshipmentssearchResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.estimateshipments?.all ? apiKeys.estimateshipments.all() : ['api', 'EstimateShipments'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateShipmentDtoPagedResultApiResponse, ErrorType, Types.BaseSearch>>;
 }

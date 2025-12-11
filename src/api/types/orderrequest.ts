@@ -6,36 +6,312 @@
  * directly in your application code for type safety.
  */
 
-import type { paths, components } from '../api';
+/**
+ * BaseSearch from OpenAPI components.schemas
+ */
+export type BaseSearch = {
+
+  keySearch?: string;
+
+  /** Format: int32 */
+  currentPage?: number;
+
+  /** Format: int32 */
+  pageSize?: number;
+
+  filters?: Array<DynamicFilter>;
+};
 
 /**
- * Response type for POST /api/OrderRequest
+ * DynamicFilter from OpenAPI components.schemas
  */
-export type PostapiorderrequestResponse = paths['/api/OrderRequest']['post'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type DynamicFilter = {
+
+  fieldName?: string;
+
+  operator?: string;
+
+  value?: string;
+
+  sort?: string;
+
+  query?: string;
+};
 
 /**
- * Request body type for POST /api/OrderRequest
+ * RequestCrudDto from OpenAPI components.schemas
  */
-export type PostapiorderrequestBody = paths['/api/OrderRequest']['post'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type RequestCrudDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: date-time */
+  createdOn?: string;
+
+  createdById?: string;
+
+  createdByName?: string;
+
+  /** Format: date-time */
+  modifiedOn?: string;
+
+  modifiedById?: string;
+
+  modifiedByName?: string;
+
+  tenantId?: string;
+
+  isDeleted?: boolean;
+
+  /** Format: uuid */
+  emailId?: string;
+
+  email?: RequestEmailDto;
+
+  requestName?: string;
+
+  /** Format: int32 */
+  requestNumber?: number;
+
+  status?: string;
+
+  /** Format: uuid */
+  counterPartyId?: string;
+
+  /** Format: uuid */
+  assigneeId?: string;
+
+  /** Format: uuid */
+  coordinatorId?: string;
+
+  /** Format: uuid */
+  charteringOfficeId?: string;
+
+  /** Format: uuid */
+  bookingOfficeId?: string;
+
+  shipments?: Array<RequestShipmentDto>;
+};
 
 /**
- * Response type for POST /api/OrderRequest/Search
+ * RequestCrudDtoApiResponse from OpenAPI components.schemas
  */
-export type PostapiorderrequestsearchResponse = paths['/api/OrderRequest/Search']['post'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type RequestCrudDtoApiResponse = {
+
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: RequestCrudDto;
+};
 
 /**
- * Request body type for POST /api/OrderRequest/Search
+ * RequestEmailDto from OpenAPI components.schemas
  */
-export type PostapiorderrequestsearchBody = paths['/api/OrderRequest/Search']['post'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type RequestEmailDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: date-time */
+  createdOn?: string;
+
+  createdById?: string;
+
+  createdByName?: string;
+
+  /** Format: date-time */
+  modifiedOn?: string;
+
+  modifiedById?: string;
+
+  modifiedByName?: string;
+
+  tenantId?: string;
+
+  isDeleted?: boolean;
+
+  messageId?: string;
+
+  subject?: string;
+
+  fromName?: string;
+
+  fromEmail?: string;
+
+  bodyText?: string;
+};
 
 /**
- * Response type for GET /api/OrderRequest/{requestId}
+ * RequestPortDto from OpenAPI components.schemas
  */
-export type GetapiorderrequestResponse = paths['/api/OrderRequest/{requestId}']['get'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type RequestPortDto = {
 
-// Re-export commonly used schema types from components
-// You can also use types directly from components.schemas, for example:
-// export type { SchemaName } from '../api';
-// 
-// Or extract specific schema types:
-// export type MyDto = components['schemas']['MyDto'];
+  /** Format: uuid */
+  orderId?: string;
+
+  /** Format: uuid */
+  portId?: string;
+
+  reasonForVisit?: string;
+};
+
+/**
+ * RequestReducedDto from OpenAPI components.schemas
+ */
+export type RequestReducedDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: uuid */
+  emailId?: string;
+
+  requestName?: string;
+
+  /** Format: int32 */
+  requestNumber?: number;
+
+  status?: string;
+
+  email?: RequestEmailDto;
+
+  cargoItemsRaw?: string;
+
+  cargoItems?: Array<string>;
+
+  termRaw?: string;
+
+  term?: Array<string>;
+
+  currency?: string;
+
+  /** Format: float */
+  freight?: number;
+
+  laycanRaw?: string;
+
+  /** Format: date-time */
+  laycanFrom?: string;
+
+  /** Format: date-time */
+  laycanTo?: string;
+
+  loadingPortsRaw?: string;
+
+  loadingPorts?: Array<string>;
+
+  dischargingPortsRaw?: string;
+
+  dischargingPorts?: Array<string>;
+
+  ports?: Array<RequestPortDto>;
+
+  terms?: Array<RequestTermDto>;
+
+  /** Format: uuid */
+  counterPartyId?: string;
+
+  /** Format: uuid */
+  assigneeId?: string;
+
+  /** Format: uuid */
+  coordinatorId?: string;
+
+  /** Format: uuid */
+  charteringOfficeId?: string;
+
+  /** Format: uuid */
+  bookingOfficeId?: string;
+};
+
+/**
+ * RequestReducedDtoPagedResult from OpenAPI components.schemas
+ */
+export type RequestReducedDtoPagedResult = {
+
+  /** Format: int32 */
+  currentPage?: number;
+
+  /** Format: int32 */
+  pageSize?: number;
+
+  /** Format: int32 */
+  totalCounts?: number;
+
+  items?: Array<RequestReducedDto>;
+};
+
+/**
+ * RequestReducedDtoPagedResultApiResponse from OpenAPI components.schemas
+ */
+export type RequestReducedDtoPagedResultApiResponse = {
+
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: RequestReducedDtoPagedResult;
+};
+
+/**
+ * RequestShipmentDto from OpenAPI components.schemas
+ */
+export type RequestShipmentDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: uuid */
+  cargoTypeId?: string;
+
+  shipmentName?: string;
+
+  /** Format: double */
+  cargoQuantity?: number;
+
+  cargoQuantityUnit?: string;
+
+  /** Format: date-time */
+  laycanFromDate?: string;
+
+  /** Format: date-time */
+  laycanToDate?: string;
+
+  /** Format: date-time */
+  createdOn?: string;
+
+  /** Format: date-time */
+  modifiedOn?: string;
+
+  shipmentCode?: string;
+
+  ports?: Array<RequestShipmentPortDto>;
+};
+
+/**
+ * RequestShipmentPortDto from OpenAPI components.schemas
+ */
+export type RequestShipmentPortDto = {
+
+  /** Format: uuid */
+  portId?: string;
+
+  reasonForVisit?: string;
+};
+
+/**
+ * RequestTermDto from OpenAPI components.schemas
+ */
+export type RequestTermDto = {
+
+  /** Format: uuid */
+  orderId?: string;
+
+  /** Format: uuid */
+  termId?: string;
+
+  /** Format: double */
+  factor?: number;
+};

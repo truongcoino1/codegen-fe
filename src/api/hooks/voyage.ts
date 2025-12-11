@@ -10,7 +10,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { apiKeys } from '../query-keys';
 import type * as Types from '../types/voyage';
 
@@ -25,22 +25,22 @@ type ErrorType = {
  * 
  */
 export function usePostvoyage(
-  options?: UseMutationOptions<Types.PostvoyageResponse, ErrorType, Types.PostvoyageBody>
+  options?: UseMutationOptions<Types.VoyageCrudDtoApiResponse, ErrorType, Types.CreateVoyageFromEstimateBody>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyageResponse, ErrorType, Types.PostvoyageBody>({
-    mutationFn: async (body: Types.PostvoyageBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.CreateVoyageFromEstimateBody) => {
       const { data, error } = await apiClient.POST('/Voyage', { body });
       if (error) throw error;
-      return data as Types.PostvoyageResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.VoyageCrudDtoApiResponse, ErrorType, Types.CreateVoyageFromEstimateBody>>;
 }
 
 /**
@@ -48,22 +48,22 @@ export function usePostvoyage(
  * 
  */
 export function usePutvoyage(
-  options?: UseMutationOptions<Types.PutvoyageResponse, ErrorType, Types.PutvoyageBody>
+  options?: UseMutationOptions<Types.VoyageCrudDtoApiResponse, ErrorType, Types.VoyageCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutvoyageResponse, ErrorType, Types.PutvoyageBody>({
-    mutationFn: async (body: Types.PutvoyageBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.VoyageCrudDto) => {
       const { data, error } = await apiClient.PUT('/Voyage', { body });
       if (error) throw error;
-      return data as Types.PutvoyageResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.VoyageCrudDtoApiResponse, ErrorType, Types.VoyageCrudDto>>;
 }
 
 /**
@@ -71,18 +71,18 @@ export function usePutvoyage(
  * 
  */
 export function usePutvoyagechangesequencenumbernextvoyageidvesselid(
-  options?: UseMutationOptions<Types.PutvoyagechangesequencenumbernextvoyageidvesselidResponse, ErrorType, { voyageId: string | number, nextVoyageId: string | number, vesselId: string | number, body: Types.PutvoyagechangesequencenumbernextvoyageidvesselidBody }>
+  options?: UseMutationOptions<Types.ValidationResultApiResponse, ErrorType, { voyageId: string | number, nextVoyageId: string | number, vesselId: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutvoyagechangesequencenumbernextvoyageidvesselidResponse, ErrorType, { voyageId: string | number, nextVoyageId: string | number, vesselId: string | number, body: Types.PutvoyagechangesequencenumbernextvoyageidvesselidBody }>({
+  return useMutation({
     mutationFn: async ({ voyageId, nextVoyageId, vesselId, body }) => {
       const { data, error } = await apiClient.PUT('/Voyage/ChangeSequenceNumber/{voyageId}/NextVoyageId/{nextVoyageId}/VesselId/{vesselId}', {
         params: { path: { voyageId, nextVoyageId, vesselId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutvoyagechangesequencenumbernextvoyageidvesselidResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
@@ -97,18 +97,18 @@ export function usePutvoyagechangesequencenumbernextvoyageidvesselid(
  * 
  */
 export function usePutvoyagevalidatecanchangesequencenumbernextvoyageidvesselid(
-  options?: UseMutationOptions<Types.PutvoyagevalidatecanchangesequencenumbernextvoyageidvesselidResponse, ErrorType, { voyageId: string | number, nextVoyageId: string | number, vesselId: string | number, body: Types.PutvoyagevalidatecanchangesequencenumbernextvoyageidvesselidBody }>
+  options?: UseMutationOptions<Types.ValidationResultApiResponse, ErrorType, { voyageId: string | number, nextVoyageId: string | number, vesselId: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutvoyagevalidatecanchangesequencenumbernextvoyageidvesselidResponse, ErrorType, { voyageId: string | number, nextVoyageId: string | number, vesselId: string | number, body: Types.PutvoyagevalidatecanchangesequencenumbernextvoyageidvesselidBody }>({
+  return useMutation({
     mutationFn: async ({ voyageId, nextVoyageId, vesselId, body }) => {
       const { data, error } = await apiClient.PUT('/Voyage/ValidateCanChangeSequenceNumber/{voyageId}/NextVoyageId/{nextVoyageId}/VesselId/{vesselId}', {
         params: { path: { voyageId, nextVoyageId, vesselId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutvoyagevalidatecanchangesequencenumbernextvoyageidvesselidResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
@@ -124,19 +124,19 @@ export function usePutvoyagevalidatecanchangesequencenumbernextvoyageidvesselid(
  */
 export function useGetvoyage(
   { voyageId }: { voyageId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyageResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.VoyageCrudDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyageResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(voyageId) : ['api', '/Voyage/{voyageId}', { voyageId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/{voyageId}', {
         params: { path: { voyageId } },
       });
       if (error) throw error;
-      return data as Types.GetvoyageResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.VoyageCrudDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -144,17 +144,17 @@ export function useGetvoyage(
  * 
  */
 export function useDeletevoyage(
-  options?: UseMutationOptions<Types.DeletevoyageResponse, ErrorType, { voyageId: string | number }>
+  options?: UseMutationOptions<Types.ValidationResultApiResponse, ErrorType, { voyageId: string | number }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.DeletevoyageResponse, ErrorType, { voyageId: string | number }>({
+  return useMutation({
     mutationFn: async ({ voyageId }) => {
       const { data, error } = await apiClient.DELETE('/Voyage/{voyageId}', {
         params: { path: { voyageId } },
       });
       if (error) throw error;
-      return data as Types.DeletevoyageResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
@@ -169,22 +169,22 @@ export function useDeletevoyage(
  * 
  */
 export function usePostvoyagesearch(
-  options?: UseMutationOptions<Types.PostvoyagesearchResponse, ErrorType, Types.PostvoyagesearchBody>
+  options?: UseMutationOptions<Types.VoyageReducedDtoPagedResultApiResponse, ErrorType, Types.VoyageSearchDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyagesearchResponse, ErrorType, Types.PostvoyagesearchBody>({
-    mutationFn: async (body: Types.PostvoyagesearchBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.VoyageSearchDto) => {
       const { data, error } = await apiClient.POST('/Voyage/Search', { body });
       if (error) throw error;
-      return data as Types.PostvoyagesearchResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.VoyageReducedDtoPagedResultApiResponse, ErrorType, Types.VoyageSearchDto>>;
 }
 
 /**
@@ -192,22 +192,22 @@ export function usePostvoyagesearch(
  * 
  */
 export function usePostvoyageplitemssearch(
-  options?: UseMutationOptions<Types.PostvoyageplitemssearchResponse, ErrorType, Types.PostvoyageplitemssearchBody>
+  options?: UseMutationOptions<Types.ProfitAndLossItemDtoPagedResultApiResponse, ErrorType, Types.BaseSearch>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyageplitemssearchResponse, ErrorType, Types.PostvoyageplitemssearchBody>({
-    mutationFn: async (body: Types.PostvoyageplitemssearchBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.BaseSearch) => {
       const { data, error } = await apiClient.POST('/Voyage/{voyageId}/PLItems/Search', { body });
       if (error) throw error;
-      return data as Types.PostvoyageplitemssearchResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.ProfitAndLossItemDtoPagedResultApiResponse, ErrorType, Types.BaseSearch>>;
 }
 
 /**
@@ -216,19 +216,19 @@ export function usePostvoyageplitemssearch(
  */
 export function useGetvoyageminimal(
   { voyageId }: { voyageId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyageminimalResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.MinimalVoyageDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyageminimalResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(voyageId) : ['api', '/Voyage/{voyageId}/minimal', { voyageId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/{voyageId}/minimal', {
         params: { path: { voyageId } },
       });
       if (error) throw error;
-      return data as Types.GetvoyageminimalResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.MinimalVoyageDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -237,19 +237,19 @@ export function useGetvoyageminimal(
  */
 export function useGetvoyagecompareoverview(
   { voyageId }: { voyageId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyagecompareoverviewResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.VoyageCrudDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyagecompareoverviewResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(voyageId) : ['api', '/Voyage/CompareOverView/{voyageId}', { voyageId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/CompareOverView/{voyageId}', {
         params: { path: { voyageId } },
       });
       if (error) throw error;
-      return data as Types.GetvoyagecompareoverviewResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.VoyageCrudDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -257,22 +257,22 @@ export function useGetvoyagecompareoverview(
  * 
  */
 export function usePutvoyageconsecutivesupdate(
-  options?: UseMutationOptions<Types.PutvoyageconsecutivesupdateResponse, ErrorType, Types.PutvoyageconsecutivesupdateBody>
+  options?: UseMutationOptions<Types.VoyageCrudDtoApiResponse, ErrorType, Types.VoyageCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutvoyageconsecutivesupdateResponse, ErrorType, Types.PutvoyageconsecutivesupdateBody>({
-    mutationFn: async (body: Types.PutvoyageconsecutivesupdateBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.VoyageCrudDto) => {
       const { data, error } = await apiClient.PUT('/Voyage/ConsecutivesUpdate', { body });
       if (error) throw error;
-      return data as Types.PutvoyageconsecutivesupdateResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.VoyageCrudDtoApiResponse, ErrorType, Types.VoyageCrudDto>>;
 }
 
 /**
@@ -280,22 +280,22 @@ export function usePutvoyageconsecutivesupdate(
  * 
  */
 export function usePostvoyagecalculate(
-  options?: UseMutationOptions<Types.PostvoyagecalculateResponse, ErrorType, Types.PostvoyagecalculateBody>
+  options?: UseMutationOptions<Types.VoyageCrudDtoApiResponse, ErrorType, Types.VoyageCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyagecalculateResponse, ErrorType, Types.PostvoyagecalculateBody>({
-    mutationFn: async (body: Types.PostvoyagecalculateBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.VoyageCrudDto) => {
       const { data, error } = await apiClient.POST('/Voyage/Calculate', { body });
       if (error) throw error;
-      return data as Types.PostvoyagecalculateResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.VoyageCrudDtoApiResponse, ErrorType, Types.VoyageCrudDto>>;
 }
 
 /**
@@ -303,22 +303,22 @@ export function usePostvoyagecalculate(
  * 
  */
 export function usePostvoyagecalculatenorecaldistance(
-  options?: UseMutationOptions<Types.PostvoyagecalculatenorecaldistanceResponse, ErrorType, Types.PostvoyagecalculatenorecaldistanceBody>
+  options?: UseMutationOptions<Types.VoyageCrudDtoApiResponse, ErrorType, Types.VoyageCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyagecalculatenorecaldistanceResponse, ErrorType, Types.PostvoyagecalculatenorecaldistanceBody>({
-    mutationFn: async (body: Types.PostvoyagecalculatenorecaldistanceBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.VoyageCrudDto) => {
       const { data, error } = await apiClient.POST('/Voyage/Calculate/NoRecalDistance', { body });
       if (error) throw error;
-      return data as Types.PostvoyagecalculatenorecaldistanceResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.VoyageCrudDtoApiResponse, ErrorType, Types.VoyageCrudDto>>;
 }
 
 /**
@@ -327,19 +327,19 @@ export function usePostvoyagecalculatenorecaldistance(
  */
 export function useGetvoyageitinerary(
   { id }: { id: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyageitineraryResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.ItineraryDetailDto, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyageitineraryResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(id) : ['api', '/Voyage/itinerary/{id}', { id }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/itinerary/{id}', {
         params: { path: { id } },
       });
       if (error) throw error;
-      return data as Types.GetvoyageitineraryResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.ItineraryDetailDto, ErrorType>>;
 }
 
 /**
@@ -348,19 +348,19 @@ export function useGetvoyageitinerary(
  */
 export function useGetvoyageestimatelinks(
   { voyageId }: { voyageId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyageestimatelinksResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.VoyageEstimateLinkReducedDto, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyageestimatelinksResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(voyageId) : ['api', '/Voyage/{voyageId}/EstimateLinks', { voyageId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/{voyageId}/EstimateLinks', {
         params: { path: { voyageId } },
       });
       if (error) throw error;
-      return data as Types.GetvoyageestimatelinksResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.VoyageEstimateLinkReducedDto, ErrorType>>;
 }
 
 /**
@@ -368,22 +368,22 @@ export function useGetvoyageestimatelinks(
  * 
  */
 export function usePostvoyageestimatelinks(
-  options?: UseMutationOptions<Types.PostvoyageestimatelinksResponse, ErrorType, Types.PostvoyageestimatelinksBody>
+  options?: UseMutationOptions<Types.BooleanApiResponse, ErrorType, Types.any>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyageestimatelinksResponse, ErrorType, Types.PostvoyageestimatelinksBody>({
-    mutationFn: async (body: Types.PostvoyageestimatelinksBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.any) => {
       const { data, error } = await apiClient.POST('/Voyage/{voyageId}/EstimateLinks/{estimateId}', { body });
       if (error) throw error;
-      return data as Types.PostvoyageestimatelinksResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.BooleanApiResponse, ErrorType, Types.any>>;
 }
 
 /**
@@ -391,18 +391,18 @@ export function usePostvoyageestimatelinks(
  * 
  */
 export function usePutvoyageestimatelinksmarkasprimary(
-  options?: UseMutationOptions<Types.PutvoyageestimatelinksmarkasprimaryResponse, ErrorType, { voyageId: string | number, estimateId: string | number, body: Types.PutvoyageestimatelinksmarkasprimaryBody }>
+  options?: UseMutationOptions<Types.BooleanApiResponse, ErrorType, { voyageId: string | number, estimateId: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutvoyageestimatelinksmarkasprimaryResponse, ErrorType, { voyageId: string | number, estimateId: string | number, body: Types.PutvoyageestimatelinksmarkasprimaryBody }>({
+  return useMutation({
     mutationFn: async ({ voyageId, estimateId, body }) => {
       const { data, error } = await apiClient.PUT('/Voyage/{voyageId}/EstimateLinks/{estimateId}/MarkAsPrimary', {
         params: { path: { voyageId, estimateId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutvoyageestimatelinksmarkasprimaryResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
@@ -418,19 +418,19 @@ export function usePutvoyageestimatelinksmarkasprimary(
  */
 export function useGetvoyagedraftestimate(
   { voyageId }: { voyageId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyagedraftestimateResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.EstimateCrudDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyagedraftestimateResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(voyageId) : ['api', '/Voyage/{voyageId}/draft-estimate', { voyageId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/{voyageId}/draft-estimate', {
         params: { path: { voyageId } },
       });
       if (error) throw error;
-      return data as Types.GetvoyagedraftestimateResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.EstimateCrudDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -439,19 +439,19 @@ export function useGetvoyagedraftestimate(
  */
 export function useGetvoyageitineraries(
   { voyageId }: { voyageId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyageitinerariesResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.VoyageIteneraryItemSearchDto, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyageitinerariesResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(voyageId) : ['api', '/Voyage/{voyageId}/itineraries', { voyageId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/{voyageId}/itineraries', {
         params: { path: { voyageId } },
       });
       if (error) throw error;
-      return data as Types.GetvoyageitinerariesResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.VoyageIteneraryItemSearchDto, ErrorType>>;
 }
 
 /**
@@ -460,19 +460,19 @@ export function useGetvoyageitineraries(
  */
 export function useGetvoyageitineraries2(
   { voyageId, itineraryId }: { voyageId: string | number, itineraryId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyageitinerariesResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.VoyageIteneraryItemSearchDto, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyageitinerariesResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(voyageId) : ['api', '/Voyage/{voyageId}/itineraries/{itineraryId}', { voyageId, itineraryId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/{voyageId}/itineraries/{itineraryId}', {
         params: { path: { voyageId, itineraryId } },
       });
       if (error) throw error;
-      return data as Types.GetvoyageitinerariesResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.VoyageIteneraryItemSearchDto, ErrorType>>;
 }
 
 /**
@@ -480,18 +480,18 @@ export function useGetvoyageitineraries2(
  * 
  */
 export function usePutitinerarysynctodadesk(
-  options?: UseMutationOptions<Types.PutitinerarysynctodadeskResponse, ErrorType, { itineraryId: string | number, body: Types.PutitinerarysynctodadeskBody }>
+  options?: UseMutationOptions<Types.VoyageIteneraryItemDto, ErrorType, { itineraryId: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutitinerarysynctodadeskResponse, ErrorType, { itineraryId: string | number, body: Types.PutitinerarysynctodadeskBody }>({
+  return useMutation({
     mutationFn: async ({ itineraryId, body }) => {
       const { data, error } = await apiClient.PUT('/itinerary/{itineraryId}/SyncToDaDesk', {
         params: { path: { itineraryId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutitinerarysynctodadeskResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.itinerary?.all ? apiKeys.itinerary.all() : ['api', 'itinerary'] });
@@ -506,18 +506,18 @@ export function usePutitinerarysynctodadesk(
  * 
  */
 export function usePutitineraryunsyncfromdadesk(
-  options?: UseMutationOptions<Types.PutitineraryunsyncfromdadeskResponse, ErrorType, { itineraryId: string | number, interfaceUniqueReference: string | number, body: Types.PutitineraryunsyncfromdadeskBody }>
+  options?: UseMutationOptions<Types.VoyageIteneraryItemDto, ErrorType, { itineraryId: string | number, interfaceUniqueReference: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutitineraryunsyncfromdadeskResponse, ErrorType, { itineraryId: string | number, interfaceUniqueReference: string | number, body: Types.PutitineraryunsyncfromdadeskBody }>({
+  return useMutation({
     mutationFn: async ({ itineraryId, interfaceUniqueReference, body }) => {
       const { data, error } = await apiClient.PUT('/itinerary/{itineraryId}/UnsyncFromDaDesk/{interfaceUniqueReference}', {
         params: { path: { itineraryId, interfaceUniqueReference } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutitineraryunsyncfromdadeskResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.itinerary?.all ? apiKeys.itinerary.all() : ['api', 'itinerary'] });
@@ -532,22 +532,22 @@ export function usePutitineraryunsyncfromdadesk(
  * 
  */
 export function usePostvoyageitinerarysyncactivities(
-  options?: UseMutationOptions<Types.PostvoyageitinerarysyncactivitiesResponse, ErrorType, Types.PostvoyageitinerarysyncactivitiesBody>
+  options?: UseMutationOptions<Types.IteneraryActivityDto, ErrorType, Types.IteneraryActivityDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyageitinerarysyncactivitiesResponse, ErrorType, Types.PostvoyageitinerarysyncactivitiesBody>({
-    mutationFn: async (body: Types.PostvoyageitinerarysyncactivitiesBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.IteneraryActivityDto) => {
       const { data, error } = await apiClient.POST('/Voyage/itinerary/{itineraryId}/SyncActivities', { body });
       if (error) throw error;
-      return data as Types.PostvoyageitinerarysyncactivitiesResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.IteneraryActivityDto, ErrorType, Types.IteneraryActivityDto>>;
 }
 
 /**
@@ -555,22 +555,22 @@ export function usePostvoyageitinerarysyncactivities(
  * 
  */
 export function usePostvoyageitineraryapplydefault(
-  options?: UseMutationOptions<Types.PostvoyageitineraryapplydefaultResponse, ErrorType, Types.PostvoyageitineraryapplydefaultBody>
+  options?: UseMutationOptions<Types.IteneraryActivityDto, ErrorType, Types.any>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyageitineraryapplydefaultResponse, ErrorType, Types.PostvoyageitineraryapplydefaultBody>({
-    mutationFn: async (body: Types.PostvoyageitineraryapplydefaultBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.any) => {
       const { data, error } = await apiClient.POST('/Voyage/itinerary/{itineraryId}/ApplyDefault', { body });
       if (error) throw error;
-      return data as Types.PostvoyageitineraryapplydefaultResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.IteneraryActivityDto, ErrorType, Types.any>>;
 }
 
 /**
@@ -578,22 +578,22 @@ export function usePostvoyageitineraryapplydefault(
  * 
  */
 export function usePostvoyageitineraryreceivalevents(
-  options?: UseMutationOptions<Types.PostvoyageitineraryreceivaleventsResponse, ErrorType, Types.PostvoyageitineraryreceivaleventsBody>
+  options?: UseMutationOptions<Types.VoyageBunkerEventDto, ErrorType, Types.any>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyageitineraryreceivaleventsResponse, ErrorType, Types.PostvoyageitineraryreceivaleventsBody>({
-    mutationFn: async (body: Types.PostvoyageitineraryreceivaleventsBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.any) => {
       const { data, error } = await apiClient.POST('/Voyage/itinerary/{itineraryId}/receivalEvents', { body });
       if (error) throw error;
-      return data as Types.PostvoyageitineraryreceivaleventsResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.VoyageBunkerEventDto, ErrorType, Types.any>>;
 }
 
 /**
@@ -601,22 +601,22 @@ export function usePostvoyageitineraryreceivalevents(
  * 
  */
 export function usePostvoyagebunkerlots(
-  options?: UseMutationOptions<Types.PostvoyagebunkerlotsResponse, ErrorType, Types.PostvoyagebunkerlotsBody>
+  options?: UseMutationOptions<Types.BunkerLotBaseDto, ErrorType, Types.any>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyagebunkerlotsResponse, ErrorType, Types.PostvoyagebunkerlotsBody>({
-    mutationFn: async (body: Types.PostvoyagebunkerlotsBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.any) => {
       const { data, error } = await apiClient.POST('/Voyage/{voyageId}/BunkerLots', { body });
       if (error) throw error;
-      return data as Types.PostvoyagebunkerlotsResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.BunkerLotBaseDto, ErrorType, Types.any>>;
 }
 
 /**
@@ -625,19 +625,19 @@ export function usePostvoyagebunkerlots(
  */
 export function useGetvoyageprofitandlosses(
   { voyageId }: { voyageId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyageprofitandlossesResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.VoyageProfitAndLossCompareDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyageprofitandlossesResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(voyageId) : ['api', '/Voyage/{voyageId}/ProfitAndLosses', { voyageId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/{voyageId}/ProfitAndLosses', {
         params: { path: { voyageId } },
       });
       if (error) throw error;
-      return data as Types.GetvoyageprofitandlossesResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.VoyageProfitAndLossCompareDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -645,22 +645,22 @@ export function useGetvoyageprofitandlosses(
  * 
  */
 export function usePostvoyagecurrentbunkerlots(
-  options?: UseMutationOptions<Types.PostvoyagecurrentbunkerlotsResponse, ErrorType, Types.PostvoyagecurrentbunkerlotsBody>
+  options?: UseMutationOptions<Types.BunkerLotBaseDto, ErrorType, Types.any>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyagecurrentbunkerlotsResponse, ErrorType, Types.PostvoyagecurrentbunkerlotsBody>({
-    mutationFn: async (body: Types.PostvoyagecurrentbunkerlotsBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.any) => {
       const { data, error } = await apiClient.POST('/Voyage/{voyageId}/CurrentBunkerLots', { body });
       if (error) throw error;
-      return data as Types.PostvoyagecurrentbunkerlotsResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.BunkerLotBaseDto, ErrorType, Types.any>>;
 }
 
 /**
@@ -669,19 +669,19 @@ export function usePostvoyagecurrentbunkerlots(
  */
 export function useGetvoyagebunkeroverview(
   { voyageId }: { voyageId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyagebunkeroverviewResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.BunkerOverviewDto, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyagebunkeroverviewResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(voyageId) : ['api', '/Voyage/{voyageId}/bunker-overview', { voyageId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/{voyageId}/bunker-overview', {
         params: { path: { voyageId } },
       });
       if (error) throw error;
-      return data as Types.GetvoyagebunkeroverviewResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.BunkerOverviewDto, ErrorType>>;
 }
 
 /**
@@ -690,19 +690,19 @@ export function useGetvoyagebunkeroverview(
  */
 export function useGetvoyagebunkerorderdetail(
   { bunkerOderId }: { bunkerOderId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyagebunkerorderdetailResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.BunkerOrderCrudDto, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyagebunkerorderdetailResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(bunkerOderId) : ['api', '/Voyage/bunker-order-detail/{bunkerOderId}', { bunkerOderId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/bunker-order-detail/{bunkerOderId}', {
         params: { path: { bunkerOderId } },
       });
       if (error) throw error;
-      return data as Types.GetvoyagebunkerorderdetailResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.BunkerOrderCrudDto, ErrorType>>;
 }
 
 /**
@@ -710,22 +710,22 @@ export function useGetvoyagebunkerorderdetail(
  * 
  */
 export function usePostvoyagebunkerorderdetailsendemail(
-  options?: UseMutationOptions<Types.PostvoyagebunkerorderdetailsendemailResponse, ErrorType, Types.PostvoyagebunkerorderdetailsendemailBody>
+  options?: UseMutationOptions<Types.SednaMessageResponse, ErrorType, Types.any>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyagebunkerorderdetailsendemailResponse, ErrorType, Types.PostvoyagebunkerorderdetailsendemailBody>({
-    mutationFn: async (body: Types.PostvoyagebunkerorderdetailsendemailBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.any) => {
       const { data, error } = await apiClient.POST('/Voyage/bunker-order-detail/{bunkerOrderId}/sendEmail', { body });
       if (error) throw error;
-      return data as Types.PostvoyagebunkerorderdetailsendemailResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.SednaMessageResponse, ErrorType, Types.any>>;
 }
 
 /**
@@ -733,22 +733,22 @@ export function usePostvoyagebunkerorderdetailsendemail(
  * 
  */
 export function usePostvoyagebunkerorder(
-  options?: UseMutationOptions<Types.PostvoyagebunkerorderResponse, ErrorType, Types.PostvoyagebunkerorderBody>
+  options?: UseMutationOptions<Types.BunkerOrderCrudDto, ErrorType, Types.Request>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyagebunkerorderResponse, ErrorType, Types.PostvoyagebunkerorderBody>({
-    mutationFn: async (body: Types.PostvoyagebunkerorderBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.Request) => {
       const { data, error } = await apiClient.POST('/Voyage/bunker-order', { body });
       if (error) throw error;
-      return data as Types.PostvoyagebunkerorderResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.BunkerOrderCrudDto, ErrorType, Types.Request>>;
 }
 
 /**
@@ -756,22 +756,22 @@ export function usePostvoyagebunkerorder(
  * 
  */
 export function usePostvoyagebunkerordercalculatecosts(
-  options?: UseMutationOptions<Types.PostvoyagebunkerordercalculatecostsResponse, ErrorType, Types.PostvoyagebunkerordercalculatecostsBody>
+  options?: UseMutationOptions<Types.BunkerOrderCrudDto, ErrorType, Types.BunkerOrderCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyagebunkerordercalculatecostsResponse, ErrorType, Types.PostvoyagebunkerordercalculatecostsBody>({
-    mutationFn: async (body: Types.PostvoyagebunkerordercalculatecostsBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.BunkerOrderCrudDto) => {
       const { data, error } = await apiClient.POST('/Voyage/bunker-order/calculate-costs', { body });
       if (error) throw error;
-      return data as Types.PostvoyagebunkerordercalculatecostsResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.BunkerOrderCrudDto, ErrorType, Types.BunkerOrderCrudDto>>;
 }
 
 /**
@@ -780,19 +780,19 @@ export function usePostvoyagebunkerordercalculatecosts(
  */
 export function useGetvoyagebunkerlotdetail(
   { bunkerLotId }: { bunkerLotId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyagebunkerlotdetailResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.BunkerLotConsumptionBaseDto, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyagebunkerlotdetailResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(bunkerLotId) : ['api', '/Voyage/bunker-lot-detail/{bunkerLotId}', { bunkerLotId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/bunker-lot-detail/{bunkerLotId}', {
         params: { path: { bunkerLotId } },
       });
       if (error) throw error;
-      return data as Types.GetvoyagebunkerlotdetailResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.BunkerLotConsumptionBaseDto, ErrorType>>;
 }
 
 /**
@@ -801,19 +801,19 @@ export function useGetvoyagebunkerlotdetail(
  */
 export function useGetvoyageitinerarybunkerorderdetail(
   { itineraryId, bunkerOderId }: { itineraryId: string | number, bunkerOderId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyageitinerarybunkerorderdetailResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.BunkerOrderCrudDto, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyageitinerarybunkerorderdetailResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(itineraryId) : ['api', '/Voyage/itinerary/{itineraryId}/bunker-order-detail/{bunkerOderId}', { itineraryId, bunkerOderId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/itinerary/{itineraryId}/bunker-order-detail/{bunkerOderId}', {
         params: { path: { itineraryId, bunkerOderId } },
       });
       if (error) throw error;
-      return data as Types.GetvoyageitinerarybunkerorderdetailResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.BunkerOrderCrudDto, ErrorType>>;
 }
 
 /**
@@ -821,17 +821,17 @@ export function useGetvoyageitinerarybunkerorderdetail(
  * 
  */
 export function useDeletevoyagebunkerorder(
-  options?: UseMutationOptions<Types.DeletevoyagebunkerorderResponse, ErrorType, { id: string | number }>
+  options?: UseMutationOptions<Types.BunkerOrderCrudDto, ErrorType, { id: string | number }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.DeletevoyagebunkerorderResponse, ErrorType, { id: string | number }>({
+  return useMutation({
     mutationFn: async ({ id }) => {
       const { data, error } = await apiClient.DELETE('/Voyage/bunker-order/{id}', {
         params: { path: { id } },
       });
       if (error) throw error;
-      return data as Types.DeletevoyagebunkerorderResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
@@ -846,22 +846,22 @@ export function useDeletevoyagebunkerorder(
  * 
  */
 export function usePostvoyagebunkerorderapproveinvoices(
-  options?: UseMutationOptions<Types.PostvoyagebunkerorderapproveinvoicesResponse, ErrorType, Types.PostvoyagebunkerorderapproveinvoicesBody>
+  options?: UseMutationOptions<Types.BunkerOrderCrudDto, ErrorType, Types.BunkerInvoicesApprovalDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyagebunkerorderapproveinvoicesResponse, ErrorType, Types.PostvoyagebunkerorderapproveinvoicesBody>({
-    mutationFn: async (body: Types.PostvoyagebunkerorderapproveinvoicesBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.BunkerInvoicesApprovalDto) => {
       const { data, error } = await apiClient.POST('/Voyage/bunker-order/approve-invoices', { body });
       if (error) throw error;
-      return data as Types.PostvoyagebunkerorderapproveinvoicesResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.BunkerOrderCrudDto, ErrorType, Types.BunkerInvoicesApprovalDto>>;
 }
 
 /**
@@ -870,19 +870,19 @@ export function usePostvoyagebunkerorderapproveinvoices(
  */
 export function useGetvoyageshipmentrelationships(
   { voyageId }: { voyageId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyageshipmentrelationshipsResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.OccupiedByEntityRecordIEnumerableApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyageshipmentrelationshipsResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(voyageId) : ['api', '/Voyage/{voyageId}/ShipmentRelationships', { voyageId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/{voyageId}/ShipmentRelationships', {
         params: { path: { voyageId } },
       });
       if (error) throw error;
-      return data as Types.GetvoyageshipmentrelationshipsResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.OccupiedByEntityRecordIEnumerableApiResponse, ErrorType>>;
 }
 
 /**
@@ -891,19 +891,19 @@ export function useGetvoyageshipmentrelationships(
  */
 export function useGetvoyagegetsuggestedvoyagenumber(
   { vesselId }: { vesselId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyagegetsuggestedvoyagenumberResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.unknown, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyagegetsuggestedvoyagenumberResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(vesselId) : ['api', '/Voyage/GetSuggestedVoyageNumber/{vesselId}', { vesselId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/GetSuggestedVoyageNumber/{vesselId}', {
         params: { path: { vesselId } },
       });
       if (error) throw error;
-      return data as Types.GetvoyagegetsuggestedvoyagenumberResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.unknown, ErrorType>>;
 }
 
 /**
@@ -911,17 +911,17 @@ export function useGetvoyagegetsuggestedvoyagenumber(
  * 
  */
 export function useDeletevoyagecleanreporteddata(
-  options?: UseMutationOptions<Types.DeletevoyagecleanreporteddataResponse, ErrorType, { id: string | number }>
+  options?: UseMutationOptions<Types.unknown, ErrorType, { id: string | number }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.DeletevoyagecleanreporteddataResponse, ErrorType, { id: string | number }>({
+  return useMutation({
     mutationFn: async ({ id }) => {
       const { data, error } = await apiClient.DELETE('/Voyage/{id}/clean-reported-data', {
         params: { path: { id } },
       });
       if (error) throw error;
-      return data as Types.DeletevoyagecleanreporteddataResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
@@ -936,22 +936,22 @@ export function useDeletevoyagecleanreporteddata(
  * 
  */
 export function usePostvoyageremarkssearch(
-  options?: UseMutationOptions<Types.PostvoyageremarkssearchResponse, ErrorType, Types.PostvoyageremarkssearchBody>
+  options?: UseMutationOptions<Types.VoyageRemarkDtoPagedResultApiResponse, ErrorType, Types.VoyageRemarkSearchDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyageremarkssearchResponse, ErrorType, Types.PostvoyageremarkssearchBody>({
-    mutationFn: async (body: Types.PostvoyageremarkssearchBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.VoyageRemarkSearchDto) => {
       const { data, error } = await apiClient.POST('/Voyage/{voyageId}/remarks/search', { body });
       if (error) throw error;
-      return data as Types.PostvoyageremarkssearchResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.VoyageRemarkDtoPagedResultApiResponse, ErrorType, Types.VoyageRemarkSearchDto>>;
 }
 
 /**
@@ -960,19 +960,19 @@ export function usePostvoyageremarkssearch(
  */
 export function useGetvoyageremarks(
   { voyageId, remarkId }: { voyageId: string | number, remarkId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvoyageremarksResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.VoyageRemarkDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvoyageremarksResponse>({
+  return useQuery({
     queryKey: apiKeys.voyage?.detail ? apiKeys.voyage.detail(voyageId) : ['api', '/Voyage/{voyageId}/remarks/{remarkId}', { voyageId, remarkId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Voyage/{voyageId}/remarks/{remarkId}', {
         params: { path: { voyageId, remarkId } },
       });
       if (error) throw error;
-      return data as Types.GetvoyageremarksResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.VoyageRemarkDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -980,18 +980,18 @@ export function useGetvoyageremarks(
  * 
  */
 export function usePutvoyageremarks(
-  options?: UseMutationOptions<Types.PutvoyageremarksResponse, ErrorType, { voyageId: string | number, remarkId: string | number, body: Types.PutvoyageremarksBody }>
+  options?: UseMutationOptions<Types.VoyageRemarkDtoApiResponse, ErrorType, { voyageId: string | number, remarkId: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutvoyageremarksResponse, ErrorType, { voyageId: string | number, remarkId: string | number, body: Types.PutvoyageremarksBody }>({
+  return useMutation({
     mutationFn: async ({ voyageId, remarkId, body }) => {
       const { data, error } = await apiClient.PUT('/Voyage/{voyageId}/remarks/{remarkId}', {
         params: { path: { voyageId, remarkId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutvoyageremarksResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
@@ -1006,17 +1006,17 @@ export function usePutvoyageremarks(
  * 
  */
 export function useDeletevoyageremarks(
-  options?: UseMutationOptions<Types.DeletevoyageremarksResponse, ErrorType, { voyageId: string | number, remarkId: string | number }>
+  options?: UseMutationOptions<Types.BooleanApiResponse, ErrorType, { voyageId: string | number, remarkId: string | number }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.DeletevoyageremarksResponse, ErrorType, { voyageId: string | number, remarkId: string | number }>({
+  return useMutation({
     mutationFn: async ({ voyageId, remarkId }) => {
       const { data, error } = await apiClient.DELETE('/Voyage/{voyageId}/remarks/{remarkId}', {
         params: { path: { voyageId, remarkId } },
       });
       if (error) throw error;
-      return data as Types.DeletevoyageremarksResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
@@ -1031,20 +1031,20 @@ export function useDeletevoyageremarks(
  * 
  */
 export function usePostvoyageremarks(
-  options?: UseMutationOptions<Types.PostvoyageremarksResponse, ErrorType, Types.PostvoyageremarksBody>
+  options?: UseMutationOptions<Types.VoyageRemarkDtoApiResponse, ErrorType, Types.any>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvoyageremarksResponse, ErrorType, Types.PostvoyageremarksBody>({
-    mutationFn: async (body: Types.PostvoyageremarksBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.any) => {
       const { data, error } = await apiClient.POST('/Voyage/{voyageId}/remarks', { body });
       if (error) throw error;
-      return data as Types.PostvoyageremarksResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.voyage?.all ? apiKeys.voyage.all() : ['api', 'Voyage'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.VoyageRemarkDtoApiResponse, ErrorType, Types.any>>;
 }

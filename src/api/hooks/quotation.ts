@@ -10,7 +10,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { apiKeys } from '../query-keys';
 import type * as Types from '../types/quotation';
 
@@ -25,22 +25,22 @@ type ErrorType = {
  * 
  */
 export function usePostquotationsearch(
-  options?: UseMutationOptions<Types.PostquotationsearchResponse, ErrorType, Types.PostquotationsearchBody>
+  options?: UseMutationOptions<Types.QuotationReducedDtoPagedResultApiResponse, ErrorType, Types.QuotationSearchDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostquotationsearchResponse, ErrorType, Types.PostquotationsearchBody>({
-    mutationFn: async (body: Types.PostquotationsearchBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.QuotationSearchDto) => {
       const { data, error } = await apiClient.POST('/Quotation/Search', { body });
       if (error) throw error;
-      return data as Types.PostquotationsearchResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.quotation?.all ? apiKeys.quotation.all() : ['api', 'Quotation'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.QuotationReducedDtoPagedResultApiResponse, ErrorType, Types.QuotationSearchDto>>;
 }
 
 /**
@@ -49,19 +49,19 @@ export function usePostquotationsearch(
  */
 export function useGetquotation(
   { quotationId }: { quotationId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetquotationResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.QuotationDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetquotationResponse>({
+  return useQuery({
     queryKey: apiKeys.quotation?.detail ? apiKeys.quotation.detail(quotationId) : ['api', '/Quotation/{quotationId}', { quotationId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Quotation/{quotationId}', {
         params: { path: { quotationId } },
       });
       if (error) throw error;
-      return data as Types.GetquotationResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.QuotationDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -69,18 +69,18 @@ export function useGetquotation(
  * 
  */
 export function usePutquotation(
-  options?: UseMutationOptions<Types.PutquotationResponse, ErrorType, { quotationId: string | number, body: Types.PutquotationBody }>
+  options?: UseMutationOptions<Types.QuotationDtoApiResponse, ErrorType, { quotationId: string | number, body: Types.QuotationUpdateDto }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutquotationResponse, ErrorType, { quotationId: string | number, body: Types.PutquotationBody }>({
+  return useMutation({
     mutationFn: async ({ quotationId, body }) => {
       const { data, error } = await apiClient.PUT('/Quotation/{quotationId}', {
         params: { path: { quotationId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutquotationResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.quotation?.all ? apiKeys.quotation.all() : ['api', 'Quotation'] });
@@ -96,19 +96,19 @@ export function usePutquotation(
  */
 export function useGetquotationestimateshipment(
   { estimateShipmentId }: { estimateShipmentId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetquotationestimateshipmentResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.QuotationBasicDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetquotationestimateshipmentResponse>({
+  return useQuery({
     queryKey: apiKeys.quotation?.detail ? apiKeys.quotation.detail(estimateShipmentId) : ['api', '/Quotation/EstimateShipment/{estimateShipmentId}', { estimateShipmentId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Quotation/EstimateShipment/{estimateShipmentId}', {
         params: { path: { estimateShipmentId } },
       });
       if (error) throw error;
-      return data as Types.GetquotationestimateshipmentResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.QuotationBasicDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -116,22 +116,22 @@ export function useGetquotationestimateshipment(
  * 
  */
 export function usePostquotationcreate(
-  options?: UseMutationOptions<Types.PostquotationcreateResponse, ErrorType, Types.PostquotationcreateBody>
+  options?: UseMutationOptions<Types.QuotationDtoApiResponse, ErrorType, Types.QuotationCreateDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostquotationcreateResponse, ErrorType, Types.PostquotationcreateBody>({
-    mutationFn: async (body: Types.PostquotationcreateBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.QuotationCreateDto) => {
       const { data, error } = await apiClient.POST('/Quotation/Create', { body });
       if (error) throw error;
-      return data as Types.PostquotationcreateResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.quotation?.all ? apiKeys.quotation.all() : ['api', 'Quotation'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.QuotationDtoApiResponse, ErrorType, Types.QuotationCreateDto>>;
 }
 
 /**
@@ -139,20 +139,20 @@ export function usePostquotationcreate(
  * 
  */
 export function usePutquotationupdatequotationtoestimateshipment(
-  options?: UseMutationOptions<Types.PutquotationupdatequotationtoestimateshipmentResponse, ErrorType, Types.PutquotationupdatequotationtoestimateshipmentBody>
+  options?: UseMutationOptions<Types.BooleanApiResponse, ErrorType, Types.QuotationUpdateToEstimateShipmentDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutquotationupdatequotationtoestimateshipmentResponse, ErrorType, Types.PutquotationupdatequotationtoestimateshipmentBody>({
-    mutationFn: async (body: Types.PutquotationupdatequotationtoestimateshipmentBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.QuotationUpdateToEstimateShipmentDto) => {
       const { data, error } = await apiClient.PUT('/Quotation/UpdateQuotationToEstimateShipment', { body });
       if (error) throw error;
-      return data as Types.PutquotationupdatequotationtoestimateshipmentResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.quotation?.all ? apiKeys.quotation.all() : ['api', 'Quotation'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.BooleanApiResponse, ErrorType, Types.QuotationUpdateToEstimateShipmentDto>>;
 }

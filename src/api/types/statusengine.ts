@@ -6,21 +6,36 @@
  * directly in your application code for type safety.
  */
 
-import type { paths, components } from '../api';
+/**
+ * StatusChangeResponseVM from OpenAPI components.schemas
+ */
+export type StatusChangeResponseVM = {
+
+  statusTransitionSuccess?: boolean;
+
+  /** Format: date-time */
+  modifiedOn?: string;
+};
 
 /**
- * Response type for POST /StatusEngine/{entityType}/ApplyStatusTransition
+ * StatusChangeResponseVMApiResponse from OpenAPI components.schemas
  */
-export type PoststatusengineapplystatustransitionResponse = paths['/StatusEngine/{entityType}/ApplyStatusTransition']['post'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type StatusChangeResponseVMApiResponse = {
+
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: StatusChangeResponseVM;
+};
 
 /**
- * Request body type for POST /StatusEngine/{entityType}/ApplyStatusTransition
+ * StatusChangeVM from OpenAPI components.schemas
  */
-export type PoststatusengineapplystatustransitionBody = paths['/StatusEngine/{entityType}/ApplyStatusTransition']['post'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type StatusChangeVM = {
 
-// Re-export commonly used schema types from components
-// You can also use types directly from components.schemas, for example:
-// export type { SchemaName } from '../api';
-// 
-// Or extract specific schema types:
-// export type MyDto = components['schemas']['MyDto'];
+  /** Format: uuid */
+  entityId?: string;
+
+  targetStatus?: string;
+};

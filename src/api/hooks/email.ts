@@ -10,7 +10,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { apiKeys } from '../query-keys';
 import type * as Types from '../types/email';
 
@@ -25,22 +25,22 @@ type ErrorType = {
  * 
  */
 export function usePostapiemailsearch(
-  options?: UseMutationOptions<Types.PostapiemailsearchResponse, ErrorType, Types.PostapiemailsearchBody>
+  options?: UseMutationOptions<Types.EmailReducedDtoPagedResultApiResponse, ErrorType, Types.EmailSearchDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostapiemailsearchResponse, ErrorType, Types.PostapiemailsearchBody>({
-    mutationFn: async (body: Types.PostapiemailsearchBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EmailSearchDto) => {
       const { data, error } = await apiClient.POST('/api/Email/Search', { body });
       if (error) throw error;
-      return data as Types.PostapiemailsearchResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.api?.all ? apiKeys.api.all() : ['api', 'api'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EmailReducedDtoPagedResultApiResponse, ErrorType, Types.EmailSearchDto>>;
 }
 
 /**
@@ -49,19 +49,19 @@ export function usePostapiemailsearch(
  */
 export function useGetapiemail(
   { id }: { id: string | number },
-  options?: Omit<UseQueryOptions<Types.GetapiemailResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.EmailDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetapiemailResponse>({
+  return useQuery({
     queryKey: apiKeys.api?.detail ? apiKeys.api.detail(id) : ['api', '/api/Email/{id}', { id }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/api/Email/{id}', {
         params: { path: { id } },
       });
       if (error) throw error;
-      return data as Types.GetapiemailResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.EmailDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -70,17 +70,17 @@ export function useGetapiemail(
  */
 export function useGetapiemailsedna(
   { messageId }: { messageId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetapiemailsednaResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.EmailDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetapiemailsednaResponse>({
+  return useQuery({
     queryKey: apiKeys.api?.detail ? apiKeys.api.detail(messageId) : ['api', '/api/Email/Sedna/{messageId}', { messageId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/api/Email/Sedna/{messageId}', {
         params: { path: { messageId } },
       });
       if (error) throw error;
-      return data as Types.GetapiemailsednaResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.EmailDtoApiResponse, ErrorType>>;
 }

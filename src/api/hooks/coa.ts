@@ -10,7 +10,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { apiKeys } from '../query-keys';
 import type * as Types from '../types/coa';
 
@@ -25,22 +25,22 @@ type ErrorType = {
  * 
  */
 export function usePostcoa(
-  options?: UseMutationOptions<Types.PostcoaResponse, ErrorType, Types.PostcoaBody>
+  options?: UseMutationOptions<Types.CoaDtoApiResponse, ErrorType, Types.CoaCreateDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostcoaResponse, ErrorType, Types.PostcoaBody>({
-    mutationFn: async (body: Types.PostcoaBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.CoaCreateDto) => {
       const { data, error } = await apiClient.POST('/Coa', { body });
       if (error) throw error;
-      return data as Types.PostcoaResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.coa?.all ? apiKeys.coa.all() : ['api', 'Coa'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.CoaDtoApiResponse, ErrorType, Types.CoaCreateDto>>;
 }
 
 /**
@@ -49,19 +49,19 @@ export function usePostcoa(
  */
 export function useGetcoa(
   { coaId }: { coaId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetcoaResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.CoaDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetcoaResponse>({
+  return useQuery({
     queryKey: apiKeys.coa?.detail ? apiKeys.coa.detail(coaId) : ['api', '/Coa/{coaId}', { coaId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Coa/{coaId}', {
         params: { path: { coaId } },
       });
       if (error) throw error;
-      return data as Types.GetcoaResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.CoaDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -69,18 +69,18 @@ export function useGetcoa(
  * 
  */
 export function usePutcoa(
-  options?: UseMutationOptions<Types.PutcoaResponse, ErrorType, { coaId: string | number, body: Types.PutcoaBody }>
+  options?: UseMutationOptions<Types.CoaDtoApiResponse, ErrorType, { coaId: string | number, body: Types.CoaUpdateDto }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutcoaResponse, ErrorType, { coaId: string | number, body: Types.PutcoaBody }>({
+  return useMutation({
     mutationFn: async ({ coaId, body }) => {
       const { data, error } = await apiClient.PUT('/Coa/{coaId}', {
         params: { path: { coaId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutcoaResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.coa?.all ? apiKeys.coa.all() : ['api', 'Coa'] });
@@ -95,17 +95,17 @@ export function usePutcoa(
  * 
  */
 export function useDeletecoa(
-  options?: UseMutationOptions<Types.DeletecoaResponse, ErrorType, { coaId: string | number }>
+  options?: UseMutationOptions<Types.BooleanApiResponse, ErrorType, { coaId: string | number }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.DeletecoaResponse, ErrorType, { coaId: string | number }>({
+  return useMutation({
     mutationFn: async ({ coaId }) => {
       const { data, error } = await apiClient.DELETE('/Coa/{coaId}', {
         params: { path: { coaId } },
       });
       if (error) throw error;
-      return data as Types.DeletecoaResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.coa?.all ? apiKeys.coa.all() : ['api', 'Coa'] });
@@ -120,20 +120,20 @@ export function useDeletecoa(
  * 
  */
 export function usePostcoasearch(
-  options?: UseMutationOptions<Types.PostcoasearchResponse, ErrorType, Types.PostcoasearchBody>
+  options?: UseMutationOptions<Types.CoaDtoPagedResultApiResponse, ErrorType, Types.CoaSearchDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostcoasearchResponse, ErrorType, Types.PostcoasearchBody>({
-    mutationFn: async (body: Types.PostcoasearchBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.CoaSearchDto) => {
       const { data, error } = await apiClient.POST('/Coa/Search', { body });
       if (error) throw error;
-      return data as Types.PostcoasearchResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.coa?.all ? apiKeys.coa.all() : ['api', 'Coa'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.CoaDtoPagedResultApiResponse, ErrorType, Types.CoaSearchDto>>;
 }

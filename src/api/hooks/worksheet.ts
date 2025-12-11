@@ -10,7 +10,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { apiKeys } from '../query-keys';
 import type * as Types from '../types/worksheet';
 
@@ -25,22 +25,22 @@ type ErrorType = {
  * 
  */
 export function usePostworksheetsearch(
-  options?: UseMutationOptions<Types.PostworksheetsearchResponse, ErrorType, Types.PostworksheetsearchBody>
+  options?: UseMutationOptions<Types.WorksheetReducedDtoPagedResultApiResponse, ErrorType, Types.WorkSheetSearchDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostworksheetsearchResponse, ErrorType, Types.PostworksheetsearchBody>({
-    mutationFn: async (body: Types.PostworksheetsearchBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.WorkSheetSearchDto) => {
       const { data, error } = await apiClient.POST('/WorkSheet/Search', { body });
       if (error) throw error;
-      return data as Types.PostworksheetsearchResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.worksheet?.all ? apiKeys.worksheet.all() : ['api', 'WorkSheet'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.WorksheetReducedDtoPagedResultApiResponse, ErrorType, Types.WorkSheetSearchDto>>;
 }
 
 /**
@@ -49,19 +49,19 @@ export function usePostworksheetsearch(
  */
 export function useGetworksheetgetallworksheetestimates(
   { id }: { id: string | number },
-  options?: Omit<UseQueryOptions<Types.GetworksheetgetallworksheetestimatesResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.WorksheetEstimateViewDtoListApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetworksheetgetallworksheetestimatesResponse>({
+  return useQuery({
     queryKey: apiKeys.worksheet?.detail ? apiKeys.worksheet.detail(id) : ['api', '/WorkSheet/{id}/GetAllWorksheetEstimates', { id }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/WorkSheet/{id}/GetAllWorksheetEstimates', {
         params: { path: { id } },
       });
       if (error) throw error;
-      return data as Types.GetworksheetgetallworksheetestimatesResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.WorksheetEstimateViewDtoListApiResponse, ErrorType>>;
 }
 
 /**
@@ -70,19 +70,19 @@ export function useGetworksheetgetallworksheetestimates(
  */
 export function useGetworksheet(
   { id }: { id: string | number },
-  options?: Omit<UseQueryOptions<Types.GetworksheetResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.WorksheetDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetworksheetResponse>({
+  return useQuery({
     queryKey: apiKeys.worksheet?.detail ? apiKeys.worksheet.detail(id) : ['api', '/WorkSheet/{id}', { id }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/WorkSheet/{id}', {
         params: { path: { id } },
       });
       if (error) throw error;
-      return data as Types.GetworksheetResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.WorksheetDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -90,18 +90,18 @@ export function useGetworksheet(
  * 
  */
 export function usePutworksheet(
-  options?: UseMutationOptions<Types.PutworksheetResponse, ErrorType, { id: string | number, body: Types.PutworksheetBody }>
+  options?: UseMutationOptions<Types.WorksheetDtoApiResponse, ErrorType, { id: string | number, body: Types.WorksheetUpdateDto }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutworksheetResponse, ErrorType, { id: string | number, body: Types.PutworksheetBody }>({
+  return useMutation({
     mutationFn: async ({ id, body }) => {
       const { data, error } = await apiClient.PUT('/WorkSheet/{id}', {
         params: { path: { id } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutworksheetResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.worksheet?.all ? apiKeys.worksheet.all() : ['api', 'WorkSheet'] });
@@ -116,22 +116,22 @@ export function usePutworksheet(
  * 
  */
 export function usePostworksheetgetworksheetsbyestimateid(
-  options?: UseMutationOptions<Types.PostworksheetgetworksheetsbyestimateidResponse, ErrorType, Types.PostworksheetgetworksheetsbyestimateidBody>
+  options?: UseMutationOptions<Types.WorkSheetEntityListApiResponse, ErrorType, Types.GetWorksheetsByEstimateIdDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostworksheetgetworksheetsbyestimateidResponse, ErrorType, Types.PostworksheetgetworksheetsbyestimateidBody>({
-    mutationFn: async (body: Types.PostworksheetgetworksheetsbyestimateidBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.GetWorksheetsByEstimateIdDto) => {
       const { data, error } = await apiClient.POST('/WorkSheet/GetWorksheetsByEstimateId', { body });
       if (error) throw error;
-      return data as Types.PostworksheetgetworksheetsbyestimateidResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.worksheet?.all ? apiKeys.worksheet.all() : ['api', 'WorkSheet'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.WorkSheetEntityListApiResponse, ErrorType, Types.GetWorksheetsByEstimateIdDto>>;
 }
 
 /**
@@ -139,22 +139,22 @@ export function usePostworksheetgetworksheetsbyestimateid(
  * 
  */
 export function usePostworksheetcreateworksheetestimates(
-  options?: UseMutationOptions<Types.PostworksheetcreateworksheetestimatesResponse, ErrorType, Types.PostworksheetcreateworksheetestimatesBody>
+  options?: UseMutationOptions<Types.BooleanApiResponse, ErrorType, Types.CreateWorksheetEstimatesDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostworksheetcreateworksheetestimatesResponse, ErrorType, Types.PostworksheetcreateworksheetestimatesBody>({
-    mutationFn: async (body: Types.PostworksheetcreateworksheetestimatesBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.CreateWorksheetEstimatesDto) => {
       const { data, error } = await apiClient.POST('/WorkSheet/{id}/CreateWorksheetEstimates', { body });
       if (error) throw error;
-      return data as Types.PostworksheetcreateworksheetestimatesResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.worksheet?.all ? apiKeys.worksheet.all() : ['api', 'WorkSheet'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.BooleanApiResponse, ErrorType, Types.CreateWorksheetEstimatesDto>>;
 }
 
 /**
@@ -162,22 +162,22 @@ export function usePostworksheetcreateworksheetestimates(
  * 
  */
 export function usePostworksheetcreate(
-  options?: UseMutationOptions<Types.PostworksheetcreateResponse, ErrorType, Types.PostworksheetcreateBody>
+  options?: UseMutationOptions<Types.WorksheetDtoApiResponse, ErrorType, Types.WorksheetCreateDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostworksheetcreateResponse, ErrorType, Types.PostworksheetcreateBody>({
-    mutationFn: async (body: Types.PostworksheetcreateBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.WorksheetCreateDto) => {
       const { data, error } = await apiClient.POST('/WorkSheet/Create', { body });
       if (error) throw error;
-      return data as Types.PostworksheetcreateResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.worksheet?.all ? apiKeys.worksheet.all() : ['api', 'WorkSheet'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.WorksheetDtoApiResponse, ErrorType, Types.WorksheetCreateDto>>;
 }
 
 /**
@@ -185,22 +185,22 @@ export function usePostworksheetcreate(
  * 
  */
 export function usePostworksheetaddestimate(
-  options?: UseMutationOptions<Types.PostworksheetaddestimateResponse, ErrorType, Types.PostworksheetaddestimateBody>
+  options?: UseMutationOptions<Types.BooleanApiResponse, ErrorType, Types.AddEstimateToWorksheetDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostworksheetaddestimateResponse, ErrorType, Types.PostworksheetaddestimateBody>({
-    mutationFn: async (body: Types.PostworksheetaddestimateBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.AddEstimateToWorksheetDto) => {
       const { data, error } = await apiClient.POST('/WorkSheet/{worksheetId}/AddEstimate', { body });
       if (error) throw error;
-      return data as Types.PostworksheetaddestimateResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.worksheet?.all ? apiKeys.worksheet.all() : ['api', 'WorkSheet'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.BooleanApiResponse, ErrorType, Types.AddEstimateToWorksheetDto>>;
 }
 
 /**
@@ -208,20 +208,20 @@ export function usePostworksheetaddestimate(
  * 
  */
 export function usePostworksheetvalidateworksheetname(
-  options?: UseMutationOptions<Types.PostworksheetvalidateworksheetnameResponse, ErrorType, Types.PostworksheetvalidateworksheetnameBody>
+  options?: UseMutationOptions<Types.BooleanApiResponse, ErrorType, Types.ValidateWorkSheetDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostworksheetvalidateworksheetnameResponse, ErrorType, Types.PostworksheetvalidateworksheetnameBody>({
-    mutationFn: async (body: Types.PostworksheetvalidateworksheetnameBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.ValidateWorkSheetDto) => {
       const { data, error } = await apiClient.POST('/WorkSheet/ValidateWorkSheetName', { body });
       if (error) throw error;
-      return data as Types.PostworksheetvalidateworksheetnameResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.worksheet?.all ? apiKeys.worksheet.all() : ['api', 'WorkSheet'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.BooleanApiResponse, ErrorType, Types.ValidateWorkSheetDto>>;
 }

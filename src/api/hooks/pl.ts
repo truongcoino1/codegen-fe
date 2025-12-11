@@ -10,7 +10,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { apiKeys } from '../query-keys';
 import type * as Types from '../types/pl';
 
@@ -25,22 +25,22 @@ type ErrorType = {
  * 
  */
 export function usePostplsearchpls(
-  options?: UseMutationOptions<Types.PostplsearchplsResponse, ErrorType, Types.PostplsearchplsBody>
+  options?: UseMutationOptions<Types.PLReducedDtoPagedResultApiResponse, ErrorType, Types.PLSearchDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostplsearchplsResponse, ErrorType, Types.PostplsearchplsBody>({
-    mutationFn: async (body: Types.PostplsearchplsBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.PLSearchDto) => {
       const { data, error } = await apiClient.POST('/PL/SearchPLs', { body });
       if (error) throw error;
-      return data as Types.PostplsearchplsResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.pl?.all ? apiKeys.pl.all() : ['api', 'PL'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.PLReducedDtoPagedResultApiResponse, ErrorType, Types.PLSearchDto>>;
 }
 
 /**
@@ -48,22 +48,22 @@ export function usePostplsearchpls(
  * 
  */
 export function usePostplcaculate(
-  options?: UseMutationOptions<Types.PostplcaculateResponse, ErrorType, Types.PostplcaculateBody>
+  options?: UseMutationOptions<Types.EstimateProfitAndLostDtoApiResponse, ErrorType, Types.EstimateCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostplcaculateResponse, ErrorType, Types.PostplcaculateBody>({
-    mutationFn: async (body: Types.PostplcaculateBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.EstimateCrudDto) => {
       const { data, error } = await apiClient.POST('/PL/Caculate', { body });
       if (error) throw error;
-      return data as Types.PostplcaculateResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.pl?.all ? apiKeys.pl.all() : ['api', 'PL'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateProfitAndLostDtoApiResponse, ErrorType, Types.EstimateCrudDto>>;
 }
 
 /**
@@ -71,18 +71,18 @@ export function usePostplcaculate(
  * 
  */
 export function useGetplgetplwithoutcalculate(
-  params?: Types.GetplgetplwithoutcalculateParams,
-  options?: Omit<UseQueryOptions<Types.GetplgetplwithoutcalculateResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  params?: Record<string, any>,
+  options?: Omit<UseQueryOptions<Types.EstimateProfitAndLostDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetplgetplwithoutcalculateResponse>({
+  return useQuery({
     queryKey: apiKeys.pl?.list ? apiKeys.pl.list(params) : ['api', '/PL/GetPLWithoutCalculate', params],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/PL/GetPLWithoutCalculate', params ? { params } : undefined);
       if (error) throw error;
-      return data as Types.GetplgetplwithoutcalculateResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.EstimateProfitAndLostDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -90,18 +90,18 @@ export function useGetplgetplwithoutcalculate(
  * 
  */
 export function useGetplgetprofitandlossitems(
-  params?: Types.GetplgetprofitandlossitemsParams,
-  options?: Omit<UseQueryOptions<Types.GetplgetprofitandlossitemsResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  params?: Record<string, any>,
+  options?: Omit<UseQueryOptions<Types.ProfitAndLossItemDtoListApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetplgetprofitandlossitemsResponse>({
+  return useQuery({
     queryKey: apiKeys.pl?.list ? apiKeys.pl.list(params) : ['api', '/PL/GetProfitAndLossItems', params],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/PL/GetProfitAndLossItems', params ? { params } : undefined);
       if (error) throw error;
-      return data as Types.GetplgetprofitandlossitemsResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.ProfitAndLossItemDtoListApiResponse, ErrorType>>;
 }
 
 /**
@@ -110,17 +110,17 @@ export function useGetplgetprofitandlossitems(
  */
 export function useGetplplpdf(
   { voyageId }: { voyageId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetplplpdfResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.unknown, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetplplpdfResponse>({
+  return useQuery({
     queryKey: apiKeys.pl?.detail ? apiKeys.pl.detail(voyageId) : ['api', '/PL/{voyageId}/pl/pdf', { voyageId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/PL/{voyageId}/pl/pdf', {
         params: { path: { voyageId } },
       });
       if (error) throw error;
-      return data as Types.GetplplpdfResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.unknown, ErrorType>>;
 }

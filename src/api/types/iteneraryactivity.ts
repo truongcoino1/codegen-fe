@@ -6,31 +6,117 @@
  * directly in your application code for type safety.
  */
 
-import type { paths, components } from '../api';
+/**
+ * BaseSearch from OpenAPI components.schemas
+ */
+export type BaseSearch = {
+
+  keySearch?: string;
+
+  /** Format: int32 */
+  currentPage?: number;
+
+  /** Format: int32 */
+  pageSize?: number;
+
+  filters?: Array<DynamicFilter>;
+};
 
 /**
- * Response type for POST /IteneraryActivity/Search
+ * DynamicFilter from OpenAPI components.schemas
  */
-export type PostiteneraryactivitysearchResponse = paths['/IteneraryActivity/Search']['post'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type DynamicFilter = {
+
+  fieldName?: string;
+
+  operator?: string;
+
+  value?: string;
+
+  sort?: string;
+
+  query?: string;
+};
 
 /**
- * Request body type for POST /IteneraryActivity/Search
+ * IteneraryActivityDto from OpenAPI components.schemas
  */
-export type PostiteneraryactivitysearchBody = paths['/IteneraryActivity/Search']['post'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type IteneraryActivityDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: date-time */
+  createdOn?: string;
+
+  createdById?: string;
+
+  createdByName?: string;
+
+  /** Format: date-time */
+  modifiedOn?: string;
+
+  modifiedById?: string;
+
+  modifiedByName?: string;
+
+  tenantId?: string;
+
+  isDeleted?: boolean;
+
+  /** Format: uuid */
+  voyageIteneraryItemId?: string;
+
+  /** Format: uuid */
+  estimateIteneraryItemId?: string;
+
+  activityType?: string;
+
+  activityName?: string;
+
+  /** Format: double */
+  timeInHours?: number;
+
+  /** Format: double */
+  intraDistanceInSeaMiles?: number;
+
+  /** Format: date-time */
+  timeStart?: string;
+
+  /** Format: date-time */
+  timeEnd?: string;
+
+  entityType?: string;
+
+  /** Format: int32 */
+  itemNumber?: number;
+};
 
 /**
- * Response type for PUT /IteneraryActivity/{itemId}/undo-vessel-status/{statusType}
+ * IteneraryActivityDtoPagedResult from OpenAPI components.schemas
  */
-export type PutiteneraryactivityundovesselstatusResponse = paths['/IteneraryActivity/{itemId}/undo-vessel-status/{statusType}']['put'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type IteneraryActivityDtoPagedResult = {
+
+  /** Format: int32 */
+  currentPage?: number;
+
+  /** Format: int32 */
+  pageSize?: number;
+
+  /** Format: int32 */
+  totalCounts?: number;
+
+  items?: Array<IteneraryActivityDto>;
+};
 
 /**
- * Request body type for PUT /IteneraryActivity/{itemId}/undo-vessel-status/{statusType}
+ * IteneraryActivityDtoPagedResultApiResponse from OpenAPI components.schemas
  */
-export type PutiteneraryactivityundovesselstatusBody = paths['/IteneraryActivity/{itemId}/undo-vessel-status/{statusType}']['put'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type IteneraryActivityDtoPagedResultApiResponse = {
 
-// Re-export commonly used schema types from components
-// You can also use types directly from components.schemas, for example:
-// export type { SchemaName } from '../api';
-// 
-// Or extract specific schema types:
-// export type MyDto = components['schemas']['MyDto'];
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: IteneraryActivityDtoPagedResult;
+};

@@ -6,36 +6,71 @@
  * directly in your application code for type safety.
  */
 
-import type { paths, components } from '../api';
+/**
+ * BookmarkCreateDto from OpenAPI components.schemas
+ */
+export type BookmarkCreateDto = {
+
+  name?: string;
+
+  url?: string;
+};
 
 /**
- * Response type for GET /Bookmark/GetUserBookmarks
+ * BookmarkDto from OpenAPI components.schemas
  */
-export type GetbookmarkgetuserbookmarksResponse = paths['/Bookmark/GetUserBookmarks']['get'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type BookmarkDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: date-time */
+  createdOn?: string;
+
+  createdById?: string;
+
+  /** Format: date-time */
+  modifiedOn?: string;
+
+  modifiedById?: string;
+
+  name?: string;
+
+  url?: string;
+};
 
 /**
- * Query parameters type for GET /Bookmark/GetUserBookmarks
+ * BookmarkDtoApiResponse from OpenAPI components.schemas
  */
-export type GetbookmarkgetuserbookmarksParams = ${pathType}['get'] extends { parameters: infer P } ? P : never;
+export type BookmarkDtoApiResponse = {
+
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: BookmarkDto;
+};
 
 /**
- * Response type for POST /Bookmark
+ * BookmarkDtoListApiResponse from OpenAPI components.schemas
  */
-export type PostbookmarkResponse = paths['/Bookmark']['post'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type BookmarkDtoListApiResponse = {
+
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: Array<BookmarkDto>;
+};
 
 /**
- * Request body type for POST /Bookmark
+ * BooleanApiResponse from OpenAPI components.schemas
  */
-export type PostbookmarkBody = paths['/Bookmark']['post'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type BooleanApiResponse = {
 
-/**
- * Response type for DELETE /Bookmark/{id}
- */
-export type DeletebookmarkResponse = paths['/Bookmark/{id}']['delete'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+  isSuccess?: boolean;
 
-// Re-export commonly used schema types from components
-// You can also use types directly from components.schemas, for example:
-// export type { SchemaName } from '../api';
-// 
-// Or extract specific schema types:
-// export type MyDto = components['schemas']['MyDto'];
+  traceId?: string;
+
+  result?: boolean;
+};

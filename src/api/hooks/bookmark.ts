@@ -10,7 +10,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { apiKeys } from '../query-keys';
 import type * as Types from '../types/bookmark';
 
@@ -25,18 +25,18 @@ type ErrorType = {
  * 
  */
 export function useGetbookmarkgetuserbookmarks(
-  params?: Types.GetbookmarkgetuserbookmarksParams,
-  options?: Omit<UseQueryOptions<Types.GetbookmarkgetuserbookmarksResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  params?: Record<string, any>,
+  options?: Omit<UseQueryOptions<Types.BookmarkDtoListApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetbookmarkgetuserbookmarksResponse>({
+  return useQuery({
     queryKey: apiKeys.bookmark?.list ? apiKeys.bookmark.list(params) : ['api', '/Bookmark/GetUserBookmarks', params],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Bookmark/GetUserBookmarks', params ? { params } : undefined);
       if (error) throw error;
-      return data as Types.GetbookmarkgetuserbookmarksResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.BookmarkDtoListApiResponse, ErrorType>>;
 }
 
 /**
@@ -44,22 +44,22 @@ export function useGetbookmarkgetuserbookmarks(
  * 
  */
 export function usePostbookmark(
-  options?: UseMutationOptions<Types.PostbookmarkResponse, ErrorType, Types.PostbookmarkBody>
+  options?: UseMutationOptions<Types.BookmarkDtoApiResponse, ErrorType, Types.BookmarkCreateDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostbookmarkResponse, ErrorType, Types.PostbookmarkBody>({
-    mutationFn: async (body: Types.PostbookmarkBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.BookmarkCreateDto) => {
       const { data, error } = await apiClient.POST('/Bookmark', { body });
       if (error) throw error;
-      return data as Types.PostbookmarkResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.bookmark?.all ? apiKeys.bookmark.all() : ['api', 'Bookmark'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.BookmarkDtoApiResponse, ErrorType, Types.BookmarkCreateDto>>;
 }
 
 /**
@@ -67,17 +67,17 @@ export function usePostbookmark(
  * 
  */
 export function useDeletebookmark(
-  options?: UseMutationOptions<Types.DeletebookmarkResponse, ErrorType, { id: string | number }>
+  options?: UseMutationOptions<Types.BooleanApiResponse, ErrorType, { id: string | number }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.DeletebookmarkResponse, ErrorType, { id: string | number }>({
+  return useMutation({
     mutationFn: async ({ id }) => {
       const { data, error } = await apiClient.DELETE('/Bookmark/{id}', {
         params: { path: { id } },
       });
       if (error) throw error;
-      return data as Types.DeletebookmarkResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.bookmark?.all ? apiKeys.bookmark.all() : ['api', 'Bookmark'] });

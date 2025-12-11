@@ -6,126 +6,574 @@
  * directly in your application code for type safety.
  */
 
-import type { paths, components } from '../api';
+/**
+ * BaseSearch from OpenAPI components.schemas
+ */
+export type BaseSearch = {
+
+  keySearch?: string;
+
+  /** Format: int32 */
+  currentPage?: number;
+
+  /** Format: int32 */
+  pageSize?: number;
+
+  filters?: Array<DynamicFilter>;
+};
 
 /**
- * Response type for POST /VesselReport/search
+ * BioBlendOptionDataStruct from OpenAPI components.schemas
  */
-export type PostvesselreportsearchResponse = paths['/VesselReport/search']['post'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type BioBlendOptionDataStruct = {
+
+  isBiological?: boolean;
+
+  /** Format: uuid */
+  bunkerTypeId?: string;
+
+  bunkerTypeCode?: string;
+
+  /** Format: double */
+  amountInMetricTons?: number;
+
+  /** Format: double */
+  viscosityValue?: number;
+
+  /** Format: double */
+  bunkerEValue?: number;
+
+  /** Format: double */
+  co2EmissionsFactor?: number;
+
+  /** Format: double */
+  ch4EmissionsFactor?: number;
+
+  /** Format: double */
+  n2oEmissionsFactor?: number;
+
+  /** Format: double */
+  lowerCalorificValue?: number;
+
+  /** Format: double */
+  relativeWeightingDensity?: number;
+
+  /** Format: double */
+  co2eqWellToTankValue?: number;
+
+  /** Format: double */
+  co2eqTankToWakeValue?: number;
+
+  /** Format: double */
+  co2eqWellToWakeValue?: number;
+};
 
 /**
- * Request body type for POST /VesselReport/search
+ * DeleteVesselReportDto from OpenAPI components.schemas
  */
-export type PostvesselreportsearchBody = paths['/VesselReport/search']['post'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type DeleteVesselReportDto = {
+
+  vesselReportIds?: Array<string>;
+};
 
 /**
- * Response type for GET /VesselReport/{id}
+ * DynamicFilter from OpenAPI components.schemas
  */
-export type GetvesselreportResponse = paths['/VesselReport/{id}']['get'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type DynamicFilter = {
+
+  fieldName?: string;
+
+  operator?: string;
+
+  value?: string;
+
+  sort?: string;
+
+  query?: string;
+};
 
 /**
- * Response type for PUT /VesselReport/{id}
+ * ImportWfosVesselReportDto from OpenAPI components.schemas
  */
-export type PutvesselreportResponse = paths['/VesselReport/{id}']['put'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type ImportWfosVesselReportDto = {
+
+  /** Format: uuid */
+  voyageId?: string;
+
+  source?: string;
+
+  ignoreWaitTime?: boolean;
+};
 
 /**
- * Request body type for PUT /VesselReport/{id}
+ * TimeZoneResponseDto from OpenAPI components.schemas
  */
-export type PutvesselreportBody = paths['/VesselReport/{id}']['put'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type TimeZoneResponseDto = {
+
+  timeZone?: string;
+
+  /** Format: double */
+  offset?: number;
+
+  displayName?: string;
+};
 
 /**
- * Response type for POST /VesselReport
+ * VesselReportBunkerConsumptionDto from OpenAPI components.schemas
  */
-export type PostvesselreportResponse = paths['/VesselReport']['post'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type VesselReportBunkerConsumptionDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: int32 */
+  itemNumber?: number;
+
+  /** Format: uuid */
+  bunkerTypeId?: string;
+
+  bunkerTypeCode?: string;
+
+  /** Format: double */
+  totalConsumptionInMetricTons?: number;
+
+  /** Format: double */
+  remainingAmountInMetricTons?: number;
+
+  /** Format: double */
+  previousAmountInMetricTons?: number;
+
+  /** Format: double */
+  auxEngineConsumptionInMetricTons?: number;
+
+  /** Format: double */
+  mainEngineConsumptionInMetricTons?: number;
+
+  remarks?: string;
+
+  wfosBunkerLotId?: string;
+
+  /** Format: uuid */
+  voyageBunkerLotId?: string;
+
+  /** Format: double */
+  receivedAmountInMetricTons?: number;
+
+  /** Format: date-time */
+  dateOfReceival?: string;
+
+  isNewReceival?: boolean;
+
+  bioBlendOptions?: Array<BioBlendOptionDataStruct>;
+};
 
 /**
- * Request body type for POST /VesselReport
+ * VesselReportBunkerReceivalDto from OpenAPI components.schemas
  */
-export type PostvesselreportBody = paths['/VesselReport']['post'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type VesselReportBunkerReceivalDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: int32 */
+  itemNumber?: number;
+
+  /** Format: uuid */
+  bunkerTypeId?: string;
+
+  bunkerTypeCode?: string;
+
+  wfosBunkerLotId?: string;
+
+  /** Format: uuid */
+  voyageBunkerLotId?: string;
+
+  /** Format: double */
+  receivedAmountInMetricTons?: number;
+
+  /** Format: date-time */
+  dateOfReceival?: string;
+
+  bioBlendOptions?: Array<BioBlendOptionDataStruct>;
+};
 
 /**
- * Response type for PUT /VesselReport/{id}/approve
+ * VesselReportCrudDto from OpenAPI components.schemas
  */
-export type PutvesselreportapproveResponse = paths['/VesselReport/{id}/approve']['put'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type VesselReportCrudDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: date-time */
+  createdOn?: string;
+
+  createdById?: string;
+
+  createdByName?: string;
+
+  /** Format: date-time */
+  modifiedOn?: string;
+
+  modifiedById?: string;
+
+  modifiedByName?: string;
+
+  tenantId?: string;
+
+  isDeleted?: boolean;
+
+  /** Format: uuid */
+  orphanedDestinationId?: string;
+
+  /** Format: uuid */
+  orphanedIteneraryItemId?: string;
+
+  needReApproval?: boolean;
+
+  bunkerConsumptions?: Array<VesselReportBunkerConsumptionDto>;
+
+  bunkerReceivals?: Array<VesselReportBunkerReceivalDto>;
+
+  vesselName?: string;
+
+  /** Format: uuid */
+  vesselId?: string;
+
+  voyageNumber?: string;
+
+  /** Format: uuid */
+  voyageId?: string;
+
+  approveDisabled?: boolean;
+
+  reportType?: string;
+
+  /** Format: double */
+  lattitude?: number;
+
+  /** Format: double */
+  longtitude?: number;
+
+  timeZone?: string;
+
+  /** Format: double */
+  timeZoneOffset?: number;
+
+  /** Format: date-time */
+  timeOfReport?: string;
+
+  /** Format: double */
+  calculatedDistanceTravelledInSeaMiles?: number;
+
+  /** Format: double */
+  calculatedEcaDistanceTravelledInSeaMiles?: number;
+
+  /** Format: double */
+  calculatedDistanceRemainingInSeaMiles?: number;
+
+  /** Format: double */
+  calculatedEcaDistanceRemainingInSeaMiles?: number;
+
+  /** Format: double */
+  calculatedSpeedTravelledInKnots?: number;
+
+  /** Format: double */
+  calculatedSpeedForRemainingDistanceInKnots?: number;
+
+  /** Format: uuid */
+  destinationId?: string;
+
+  /** Format: uuid */
+  destinationPortId?: string;
+
+  destinationPortName?: string;
+
+  /** Format: int32 */
+  destinationPortNumber?: number;
+
+  destinationTimeZone?: string;
+
+  /** Format: double */
+  destinationTimeZoneOffset?: number;
+
+  /** Format: double */
+  destinationLattitude?: number;
+
+  /** Format: double */
+  destinationLongtitude?: number;
+
+  /** Format: date-time */
+  timeOfArrival?: string;
+
+  isCurrentItemCustomPosition?: boolean;
+
+  isDestinationItemCustomPosition?: boolean;
+
+  /** Format: date-time */
+  timeOfBerth?: string;
+
+  /** Format: date-time */
+  timeOfUnBerth?: string;
+
+  /** Format: double */
+  remainingDistanceInSeaMiles?: number;
+
+  /** Format: double */
+  speedForRemainingDistanceInKnots?: number;
+
+  /** Format: double */
+  distanceTravelledInSeaMiles?: number;
+
+  /** Format: double */
+  timeTravelledInHours?: number;
+
+  /** Format: double */
+  speedTravelledInKnots?: number;
+
+  /** Format: double */
+  speedInstructedInKnots?: number;
+
+  /** Format: double */
+  timeDifferenceInHours?: number;
+
+  /** Format: uuid */
+  voyageIteneraryItemId?: string;
+
+  /** Format: uuid */
+  iteneraryItemPortId?: string;
+
+  iteneraryItemName?: string;
+
+  /** Format: int32 */
+  iteneraryItemNumber?: number;
+
+  iteneraryItemTimeZone?: string;
+
+  /** Format: double */
+  iteneraryItemTimeZoneOffset?: number;
+
+  /** Format: double */
+  iteneraryItemLattitude?: number;
+
+  /** Format: double */
+  iteneraryItemLongtitude?: number;
+
+  portCallCode?: string;
+
+  /** Format: date-time */
+  timeOfDeparture?: string;
+
+  isApproved?: boolean;
+
+  isImportedFromWfos?: boolean;
+
+  /** Format: uuid */
+  wfosMetaDataId?: string;
+
+  wfosMetaDataType?: string;
+
+  /** Format: int32 */
+  wfosMetaDataVersionNumber?: number;
+
+  wfosComment?: string;
+};
 
 /**
- * Request body type for PUT /VesselReport/{id}/approve
+ * VesselReportReducedDto from OpenAPI components.schemas
  */
-export type PutvesselreportapproveBody = paths['/VesselReport/{id}/approve']['put'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type VesselReportReducedDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: date-time */
+  createdOn?: string;
+
+  createdById?: string;
+
+  createdByName?: string;
+
+  /** Format: date-time */
+  modifiedOn?: string;
+
+  modifiedById?: string;
+
+  modifiedByName?: string;
+
+  tenantId?: string;
+
+  isDeleted?: boolean;
+
+  /** Format: uuid */
+  orphanedDestinationId?: string;
+
+  /** Format: uuid */
+  orphanedIteneraryItemId?: string;
+
+  needReApproval?: boolean;
+
+  bunkerConsumptions?: Array<VesselReportBunkerConsumptionDto>;
+
+  bunkerReceivals?: Array<VesselReportBunkerReceivalDto>;
+
+  vesselName?: string;
+
+  /** Format: uuid */
+  vesselId?: string;
+
+  voyageNumber?: string;
+
+  /** Format: uuid */
+  voyageId?: string;
+
+  approveDisabled?: boolean;
+
+  reportType?: string;
+
+  /** Format: double */
+  lattitude?: number;
+
+  /** Format: double */
+  longtitude?: number;
+
+  timeZone?: string;
+
+  /** Format: double */
+  timeZoneOffset?: number;
+
+  /** Format: date-time */
+  timeOfReport?: string;
+
+  /** Format: double */
+  calculatedDistanceTravelledInSeaMiles?: number;
+
+  /** Format: double */
+  calculatedEcaDistanceTravelledInSeaMiles?: number;
+
+  /** Format: double */
+  calculatedDistanceRemainingInSeaMiles?: number;
+
+  /** Format: double */
+  calculatedEcaDistanceRemainingInSeaMiles?: number;
+
+  /** Format: double */
+  calculatedSpeedTravelledInKnots?: number;
+
+  /** Format: double */
+  calculatedSpeedForRemainingDistanceInKnots?: number;
+
+  /** Format: uuid */
+  destinationId?: string;
+
+  /** Format: uuid */
+  destinationPortId?: string;
+
+  destinationPortName?: string;
+
+  /** Format: int32 */
+  destinationPortNumber?: number;
+
+  destinationTimeZone?: string;
+
+  /** Format: double */
+  destinationTimeZoneOffset?: number;
+
+  /** Format: double */
+  destinationLattitude?: number;
+
+  /** Format: double */
+  destinationLongtitude?: number;
+
+  /** Format: date-time */
+  timeOfArrival?: string;
+
+  isCurrentItemCustomPosition?: boolean;
+
+  isDestinationItemCustomPosition?: boolean;
+
+  /** Format: date-time */
+  timeOfBerth?: string;
+
+  /** Format: date-time */
+  timeOfUnBerth?: string;
+
+  /** Format: double */
+  remainingDistanceInSeaMiles?: number;
+
+  /** Format: double */
+  speedForRemainingDistanceInKnots?: number;
+
+  /** Format: double */
+  distanceTravelledInSeaMiles?: number;
+
+  /** Format: double */
+  timeTravelledInHours?: number;
+
+  /** Format: double */
+  speedTravelledInKnots?: number;
+
+  /** Format: double */
+  speedInstructedInKnots?: number;
+
+  /** Format: double */
+  timeDifferenceInHours?: number;
+
+  /** Format: uuid */
+  voyageIteneraryItemId?: string;
+
+  /** Format: uuid */
+  iteneraryItemPortId?: string;
+
+  iteneraryItemName?: string;
+
+  /** Format: int32 */
+  iteneraryItemNumber?: number;
+
+  iteneraryItemTimeZone?: string;
+
+  /** Format: double */
+  iteneraryItemTimeZoneOffset?: number;
+
+  /** Format: double */
+  iteneraryItemLattitude?: number;
+
+  /** Format: double */
+  iteneraryItemLongtitude?: number;
+
+  portCallCode?: string;
+
+  /** Format: date-time */
+  timeOfDeparture?: string;
+
+  isApproved?: boolean;
+
+  isImportedFromWfos?: boolean;
+
+  /** Format: uuid */
+  wfosMetaDataId?: string;
+
+  wfosMetaDataType?: string;
+
+  /** Format: int32 */
+  wfosMetaDataVersionNumber?: number;
+
+  wfosComment?: string;
+};
 
 /**
- * Response type for PUT /VesselReport/{id}/approveWithoutRecalculateVoyage
+ * VesselReportReducedDtoPagedResult from OpenAPI components.schemas
  */
-export type PutvesselreportapprovewithoutrecalculatevoyageResponse = paths['/VesselReport/{id}/approveWithoutRecalculateVoyage']['put'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type VesselReportReducedDtoPagedResult = {
 
-/**
- * Request body type for PUT /VesselReport/{id}/approveWithoutRecalculateVoyage
- */
-export type PutvesselreportapprovewithoutrecalculatevoyageBody = paths['/VesselReport/{id}/approveWithoutRecalculateVoyage']['put'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+  /** Format: int32 */
+  currentPage?: number;
 
-/**
- * Response type for DELETE /VesselReport/delete
- */
-export type DeletevesselreportdeleteResponse = paths['/VesselReport/delete']['delete'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+  /** Format: int32 */
+  pageSize?: number;
 
-/**
- * Response type for PUT /VesselReport/process-all
- */
-export type PutvesselreportprocessallResponse = paths['/VesselReport/process-all']['put'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+  /** Format: int32 */
+  totalCounts?: number;
 
-/**
- * Request body type for PUT /VesselReport/process-all
- */
-export type PutvesselreportprocessallBody = paths['/VesselReport/process-all']['put'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
-
-/**
- * Response type for PUT /VesselReport/draft-process
- */
-export type PutvesselreportdraftprocessResponse = paths['/VesselReport/draft-process']['put'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
-
-/**
- * Request body type for PUT /VesselReport/draft-process
- */
-export type PutvesselreportdraftprocessBody = paths['/VesselReport/draft-process']['put'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
-
-/**
- * Response type for PUT /VesselReport/{id}/process
- */
-export type PutvesselreportprocessResponse = paths['/VesselReport/{id}/process']['put'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
-
-/**
- * Request body type for PUT /VesselReport/{id}/process
- */
-export type PutvesselreportprocessBody = paths['/VesselReport/{id}/process']['put'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
-
-/**
- * Response type for POST /VesselReport/ImportWfosVesselReportByVoyageIdV2
- */
-export type Postvesselreportimportwfosvesselreportbyvoyageidv2Response = paths['/VesselReport/ImportWfosVesselReportByVoyageIdV2']['post'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
-
-/**
- * Request body type for POST /VesselReport/ImportWfosVesselReportByVoyageIdV2
- */
-export type Postvesselreportimportwfosvesselreportbyvoyageidv2Body = paths['/VesselReport/ImportWfosVesselReportByVoyageIdV2']['post'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
-
-/**
- * Response type for GET /VesselReport/SyncWfosVesselReportByVoyageId/{voyageId}
- */
-export type GetvesselreportsyncwfosvesselreportbyvoyageidResponse = paths['/VesselReport/SyncWfosVesselReportByVoyageId/{voyageId}']['get'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
-
-/**
- * Response type for GET /VesselReport/timezone
- */
-export type GetvesselreporttimezoneResponse = paths['/VesselReport/timezone']['get'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
-
-/**
- * Query parameters type for GET /VesselReport/timezone
- */
-export type GetvesselreporttimezoneParams = ${pathType}['get'] extends { parameters: infer P } ? P : never;
-
-// Re-export commonly used schema types from components
-// You can also use types directly from components.schemas, for example:
-// export type { SchemaName } from '../api';
-// 
-// Or extract specific schema types:
-// export type MyDto = components['schemas']['MyDto'];
+  items?: Array<VesselReportReducedDto>;
+};

@@ -10,7 +10,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { apiKeys } from '../query-keys';
 import type * as Types from '../types/tco';
 
@@ -25,22 +25,22 @@ type ErrorType = {
  * 
  */
 export function usePosttco(
-  options?: UseMutationOptions<Types.PosttcoResponse, ErrorType, Types.PosttcoBody>
+  options?: UseMutationOptions<Types.TcoDtoApiResponse, ErrorType, Types.TcoCreateDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PosttcoResponse, ErrorType, Types.PosttcoBody>({
-    mutationFn: async (body: Types.PosttcoBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.TcoCreateDto) => {
       const { data, error } = await apiClient.POST('/Tco', { body });
       if (error) throw error;
-      return data as Types.PosttcoResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.tco?.all ? apiKeys.tco.all() : ['api', 'Tco'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.TcoDtoApiResponse, ErrorType, Types.TcoCreateDto>>;
 }
 
 /**
@@ -48,22 +48,22 @@ export function usePosttco(
  * 
  */
 export function usePosttcosearch(
-  options?: UseMutationOptions<Types.PosttcosearchResponse, ErrorType, Types.PosttcosearchBody>
+  options?: UseMutationOptions<Types.TcoReducedDtoPagedResultApiResponse, ErrorType, Types.TcoSearchDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PosttcosearchResponse, ErrorType, Types.PosttcosearchBody>({
-    mutationFn: async (body: Types.PosttcosearchBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.TcoSearchDto) => {
       const { data, error } = await apiClient.POST('/Tco/Search', { body });
       if (error) throw error;
-      return data as Types.PosttcosearchResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.tco?.all ? apiKeys.tco.all() : ['api', 'Tco'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.TcoReducedDtoPagedResultApiResponse, ErrorType, Types.TcoSearchDto>>;
 }
 
 /**
@@ -72,19 +72,19 @@ export function usePosttcosearch(
  */
 export function useGettco(
   { tcoId }: { tcoId: string | number },
-  options?: Omit<UseQueryOptions<Types.GettcoResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.TcoDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GettcoResponse>({
+  return useQuery({
     queryKey: apiKeys.tco?.detail ? apiKeys.tco.detail(tcoId) : ['api', '/Tco/{tcoId}', { tcoId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Tco/{tcoId}', {
         params: { path: { tcoId } },
       });
       if (error) throw error;
-      return data as Types.GettcoResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.TcoDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -92,18 +92,18 @@ export function useGettco(
  * 
  */
 export function usePuttco(
-  options?: UseMutationOptions<Types.PuttcoResponse, ErrorType, { tcoId: string | number, body: Types.PuttcoBody }>
+  options?: UseMutationOptions<Types.TcoDtoApiResponse, ErrorType, { tcoId: string | number, body: Types.TcoUpdateDto }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PuttcoResponse, ErrorType, { tcoId: string | number, body: Types.PuttcoBody }>({
+  return useMutation({
     mutationFn: async ({ tcoId, body }) => {
       const { data, error } = await apiClient.PUT('/Tco/{tcoId}', {
         params: { path: { tcoId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PuttcoResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.tco?.all ? apiKeys.tco.all() : ['api', 'Tco'] });
@@ -118,18 +118,18 @@ export function usePuttco(
  * 
  */
 export function usePuttcoconfirmvalidation(
-  options?: UseMutationOptions<Types.PuttcoconfirmvalidationResponse, ErrorType, { tcoId: string | number, body: Types.PuttcoconfirmvalidationBody }>
+  options?: UseMutationOptions<Types.ValidationResultApiResponse, ErrorType, { tcoId: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PuttcoconfirmvalidationResponse, ErrorType, { tcoId: string | number, body: Types.PuttcoconfirmvalidationBody }>({
+  return useMutation({
     mutationFn: async ({ tcoId, body }) => {
       const { data, error } = await apiClient.PUT('/Tco/{tcoId}/ConfirmValidation', {
         params: { path: { tcoId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PuttcoconfirmvalidationResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.tco?.all ? apiKeys.tco.all() : ['api', 'Tco'] });
@@ -144,18 +144,18 @@ export function usePuttcoconfirmvalidation(
  * 
  */
 export function usePuttcoconfirmation(
-  options?: UseMutationOptions<Types.PuttcoconfirmationResponse, ErrorType, { tcoId: string | number, body: Types.PuttcoconfirmationBody }>
+  options?: UseMutationOptions<Types.TcoDtoApiResponse, ErrorType, { tcoId: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PuttcoconfirmationResponse, ErrorType, { tcoId: string | number, body: Types.PuttcoconfirmationBody }>({
+  return useMutation({
     mutationFn: async ({ tcoId, body }) => {
       const { data, error } = await apiClient.PUT('/Tco/{tcoId}/Confirmation', {
         params: { path: { tcoId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PuttcoconfirmationResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.tco?.all ? apiKeys.tco.all() : ['api', 'Tco'] });
@@ -170,18 +170,18 @@ export function usePuttcoconfirmation(
  * 
  */
 export function usePuttcocompletion(
-  options?: UseMutationOptions<Types.PuttcocompletionResponse, ErrorType, { tcoId: string | number, body: Types.PuttcocompletionBody }>
+  options?: UseMutationOptions<Types.TcoDtoApiResponse, ErrorType, { tcoId: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PuttcocompletionResponse, ErrorType, { tcoId: string | number, body: Types.PuttcocompletionBody }>({
+  return useMutation({
     mutationFn: async ({ tcoId, body }) => {
       const { data, error } = await apiClient.PUT('/Tco/{tcoId}/Completion', {
         params: { path: { tcoId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PuttcocompletionResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.tco?.all ? apiKeys.tco.all() : ['api', 'Tco'] });

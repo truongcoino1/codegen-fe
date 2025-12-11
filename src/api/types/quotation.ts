@@ -6,61 +6,269 @@
  * directly in your application code for type safety.
  */
 
-import type { paths, components } from '../api';
+/**
+ * BooleanApiResponse from OpenAPI components.schemas
+ */
+export type BooleanApiResponse = {
+
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: boolean;
+};
 
 /**
- * Response type for POST /Quotation/Search
+ * DynamicFilter from OpenAPI components.schemas
  */
-export type PostquotationsearchResponse = paths['/Quotation/Search']['post'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type DynamicFilter = {
+
+  fieldName?: string;
+
+  operator?: string;
+
+  value?: string;
+
+  sort?: string;
+
+  query?: string;
+};
 
 /**
- * Request body type for POST /Quotation/Search
+ * EstimateShipmentBelongsToQuotationDto from OpenAPI components.schemas
  */
-export type PostquotationsearchBody = paths['/Quotation/Search']['post'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type EstimateShipmentBelongsToQuotationDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: date-time */
+  createdOn?: string;
+
+  createdById?: string;
+
+  createdByName?: string;
+
+  /** Format: date-time */
+  modifiedOn?: string;
+
+  modifiedById?: string;
+
+  modifiedByName?: string;
+
+  tenantId?: string;
+
+  isDeleted?: boolean;
+
+  /** Format: uuid */
+  shipmentId?: string;
+
+  shipmentName?: string;
+
+  shipmentCode?: string;
+
+  /** Format: uuid */
+  estimateId?: string;
+
+  estimateName?: string;
+
+  /** Format: uuid */
+  shipmentTermId?: string;
+
+  shipmentTermCode?: string;
+
+  /** Format: uuid */
+  customerId?: string;
+
+  customerName?: string;
+
+  cargoType?: string;
+
+  /** Format: double */
+  cargoQuantity?: number;
+
+  cargoQuantityUnit?: string;
+
+  freightType?: string;
+
+  /** Format: double */
+  freightTotal?: number;
+
+  /** Format: double */
+  freightRate?: number;
+};
 
 /**
- * Response type for GET /Quotation/{quotationId}
+ * QuotationBasicDto from OpenAPI components.schemas
  */
-export type GetquotationResponse = paths['/Quotation/{quotationId}']['get'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type QuotationBasicDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: int32 */
+  quotationNumber?: number;
+
+  quotationCode?: string;
+
+  title?: string;
+
+  description?: string;
+};
 
 /**
- * Response type for PUT /Quotation/{quotationId}
+ * QuotationBasicDtoApiResponse from OpenAPI components.schemas
  */
-export type PutquotationResponse = paths['/Quotation/{quotationId}']['put'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type QuotationBasicDtoApiResponse = {
+
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: QuotationBasicDto;
+};
 
 /**
- * Request body type for PUT /Quotation/{quotationId}
+ * QuotationCreateDto from OpenAPI components.schemas
  */
-export type PutquotationBody = paths['/Quotation/{quotationId}']['put'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type QuotationCreateDto = {
+
+  title?: string;
+
+  description?: string;
+};
 
 /**
- * Response type for GET /Quotation/EstimateShipment/{estimateShipmentId}
+ * QuotationDto from OpenAPI components.schemas
  */
-export type GetquotationestimateshipmentResponse = paths['/Quotation/EstimateShipment/{estimateShipmentId}']['get'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type QuotationDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: int32 */
+  quotationNumber?: number;
+
+  quotationCode?: string;
+
+  title?: string;
+
+  description?: string;
+
+  estimateShipments?: Array<EstimateShipmentBelongsToQuotationDto>;
+};
 
 /**
- * Response type for POST /Quotation/Create
+ * QuotationDtoApiResponse from OpenAPI components.schemas
  */
-export type PostquotationcreateResponse = paths['/Quotation/Create']['post'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type QuotationDtoApiResponse = {
+
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: QuotationDto;
+};
 
 /**
- * Request body type for POST /Quotation/Create
+ * QuotationReducedDto from OpenAPI components.schemas
  */
-export type PostquotationcreateBody = paths['/Quotation/Create']['post'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type QuotationReducedDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: date-time */
+  createdOn?: string;
+
+  createdById?: string;
+
+  createdByName?: string;
+
+  /** Format: date-time */
+  modifiedOn?: string;
+
+  modifiedById?: string;
+
+  modifiedByName?: string;
+
+  tenantId?: string;
+
+  isDeleted?: boolean;
+
+  /** Format: int32 */
+  quotationNumber?: number;
+
+  quotationCode?: string;
+
+  title?: string;
+
+  description?: string;
+};
 
 /**
- * Response type for PUT /Quotation/UpdateQuotationToEstimateShipment
+ * QuotationReducedDtoPagedResult from OpenAPI components.schemas
  */
-export type PutquotationupdatequotationtoestimateshipmentResponse = paths['/Quotation/UpdateQuotationToEstimateShipment']['put'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type QuotationReducedDtoPagedResult = {
+
+  /** Format: int32 */
+  currentPage?: number;
+
+  /** Format: int32 */
+  pageSize?: number;
+
+  /** Format: int32 */
+  totalCounts?: number;
+
+  items?: Array<QuotationReducedDto>;
+};
 
 /**
- * Request body type for PUT /Quotation/UpdateQuotationToEstimateShipment
+ * QuotationReducedDtoPagedResultApiResponse from OpenAPI components.schemas
  */
-export type PutquotationupdatequotationtoestimateshipmentBody = paths['/Quotation/UpdateQuotationToEstimateShipment']['put'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type QuotationReducedDtoPagedResultApiResponse = {
 
-// Re-export commonly used schema types from components
-// You can also use types directly from components.schemas, for example:
-// export type { SchemaName } from '../api';
-// 
-// Or extract specific schema types:
-// export type MyDto = components['schemas']['MyDto'];
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: QuotationReducedDtoPagedResult;
+};
+
+/**
+ * QuotationSearchDto from OpenAPI components.schemas
+ */
+export type QuotationSearchDto = {
+
+  keySearch?: string;
+
+  /** Format: int32 */
+  currentPage?: number;
+
+  /** Format: int32 */
+  pageSize?: number;
+
+  filters?: Array<DynamicFilter>;
+};
+
+/**
+ * QuotationUpdateDto from OpenAPI components.schemas
+ */
+export type QuotationUpdateDto = {
+
+  title?: string;
+
+  description?: string;
+};
+
+/**
+ * QuotationUpdateToEstimateShipmentDto from OpenAPI components.schemas
+ */
+export type QuotationUpdateToEstimateShipmentDto = {
+
+  /** Format: uuid */
+  estimateShipmentId?: string;
+
+  /** Format: uuid */
+  quotationId?: string;
+};

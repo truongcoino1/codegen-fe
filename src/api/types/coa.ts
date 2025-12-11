@@ -6,51 +6,418 @@
  * directly in your application code for type safety.
  */
 
-import type { paths, components } from '../api';
+/**
+ * BooleanApiResponse from OpenAPI components.schemas
+ */
+export type BooleanApiResponse = {
+
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: boolean;
+};
 
 /**
- * Response type for POST /Coa
+ * CoaCreateDto from OpenAPI components.schemas
  */
-export type PostcoaResponse = paths['/Coa']['post'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type CoaCreateDto = {
+
+  name?: string;
+
+  /** Format: double */
+  cpQuantity?: number;
+
+  cpUnit?: string;
+
+  /** Format: double */
+  optionPercent?: number;
+
+  optionType?: string;
+
+  /** Format: double */
+  minQuantity?: number;
+
+  /** Format: double */
+  maxQuantity?: number;
+
+  baseCpType?: string;
+
+  /** Format: date-time */
+  cpDate?: string;
+
+  /** Format: int32 */
+  numberOfConfirmedShipments?: number;
+
+  /** Format: int32 */
+  numberOfOptionalShipments?: number;
+
+  /** Format: date-time */
+  startDate?: string;
+
+  /** Format: date-time */
+  endDate?: string;
+
+  remarks?: string;
+
+  /** Format: uuid */
+  counterPartyId?: string;
+
+  /** Format: uuid */
+  bookingOfficeId: string;
+
+  assigneeId?: string;
+
+  shipmentIds?: Array<string>;
+};
 
 /**
- * Request body type for POST /Coa
+ * CoaDto from OpenAPI components.schemas
  */
-export type PostcoaBody = paths['/Coa']['post'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type CoaDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: date-time */
+  createdOn?: string;
+
+  createdById?: string;
+
+  createdByName?: string;
+
+  /** Format: date-time */
+  modifiedOn?: string;
+
+  modifiedById?: string;
+
+  modifiedByName?: string;
+
+  tenantId?: string;
+
+  isDeleted?: boolean;
+
+  coaCode?: string;
+
+  status?: string;
+
+  name?: string;
+
+  /** Format: double */
+  cpQuantity?: number;
+
+  cpUnit?: string;
+
+  /** Format: double */
+  optionPercent?: number;
+
+  optionType?: string;
+
+  /** Format: double */
+  minQuantity?: number;
+
+  /** Format: double */
+  maxQuantity?: number;
+
+  baseCpType?: string;
+
+  /** Format: date-time */
+  cpDate?: string;
+
+  /** Format: int32 */
+  numberOfConfirmedShipments?: number;
+
+  /** Format: int32 */
+  numberOfOptionalShipments?: number;
+
+  /** Format: date-time */
+  startDate?: string;
+
+  /** Format: date-time */
+  endDate?: string;
+
+  remarks?: string;
+
+  /** Format: uuid */
+  counterPartyId?: string;
+
+  counterPartyName?: string;
+
+  /** Format: uuid */
+  bookingOfficeId?: string;
+
+  bookingOfficeName?: string;
+
+  assigneeId?: string;
+
+  assigneeName?: string;
+
+  shipments?: Array<ShipmentReducedDto>;
+};
 
 /**
- * Response type for GET /Coa/{coaId}
+ * CoaDtoApiResponse from OpenAPI components.schemas
  */
-export type GetcoaResponse = paths['/Coa/{coaId}']['get'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type CoaDtoApiResponse = {
+
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: CoaDto;
+};
 
 /**
- * Response type for PUT /Coa/{coaId}
+ * CoaDtoPagedResult from OpenAPI components.schemas
  */
-export type PutcoaResponse = paths['/Coa/{coaId}']['put'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type CoaDtoPagedResult = {
+
+  /** Format: int32 */
+  currentPage?: number;
+
+  /** Format: int32 */
+  pageSize?: number;
+
+  /** Format: int32 */
+  totalCounts?: number;
+
+  items?: Array<CoaDto>;
+};
 
 /**
- * Request body type for PUT /Coa/{coaId}
+ * CoaDtoPagedResultApiResponse from OpenAPI components.schemas
  */
-export type PutcoaBody = paths['/Coa/{coaId}']['put'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type CoaDtoPagedResultApiResponse = {
+
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: CoaDtoPagedResult;
+};
 
 /**
- * Response type for DELETE /Coa/{coaId}
+ * CoaSearchDto from OpenAPI components.schemas
  */
-export type DeletecoaResponse = paths['/Coa/{coaId}']['delete'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type CoaSearchDto = {
+
+  keySearch?: string;
+
+  /** Format: int32 */
+  currentPage?: number;
+
+  /** Format: int32 */
+  pageSize?: number;
+
+  filters?: Array<DynamicFilter>;
+};
 
 /**
- * Response type for POST /Coa/Search
+ * CoaUpdateDto from OpenAPI components.schemas
  */
-export type PostcoasearchResponse = paths['/Coa/Search']['post'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type CoaUpdateDto = {
+
+  name?: string;
+
+  /** Format: double */
+  cpQuantity?: number;
+
+  cpUnit?: string;
+
+  /** Format: double */
+  optionPercent?: number;
+
+  optionType?: string;
+
+  /** Format: double */
+  minQuantity?: number;
+
+  /** Format: double */
+  maxQuantity?: number;
+
+  baseCpType?: string;
+
+  /** Format: date-time */
+  cpDate?: string;
+
+  /** Format: int32 */
+  numberOfConfirmedShipments?: number;
+
+  /** Format: int32 */
+  numberOfOptionalShipments?: number;
+
+  /** Format: date-time */
+  startDate?: string;
+
+  /** Format: date-time */
+  endDate?: string;
+
+  remarks?: string;
+
+  /** Format: uuid */
+  counterPartyId?: string;
+
+  /** Format: uuid */
+  bookingOfficeId: string;
+
+  assigneeId?: string;
+
+  shipmentIds?: Array<string>;
+
+  status?: string;
+};
 
 /**
- * Request body type for POST /Coa/Search
+ * DynamicFilter from OpenAPI components.schemas
  */
-export type PostcoasearchBody = paths['/Coa/Search']['post'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type DynamicFilter = {
 
-// Re-export commonly used schema types from components
-// You can also use types directly from components.schemas, for example:
-// export type { SchemaName } from '../api';
-// 
-// Or extract specific schema types:
-// export type MyDto = components['schemas']['MyDto'];
+  fieldName?: string;
+
+  operator?: string;
+
+  value?: string;
+
+  sort?: string;
+
+  query?: string;
+};
+
+/**
+ * ShipmentReducedDto from OpenAPI components.schemas
+ */
+export type ShipmentReducedDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: date-time */
+  createdOn?: string;
+
+  createdById?: string;
+
+  createdByName?: string;
+
+  /** Format: date-time */
+  modifiedOn?: string;
+
+  modifiedById?: string;
+
+  modifiedByName?: string;
+
+  tenantId?: string;
+
+  isDeleted?: boolean;
+
+  /** Format: uuid */
+  shipmentId?: string;
+
+  /** Format: uuid */
+  requestId?: string;
+
+  /** Format: uuid */
+  cargoTypeId?: string;
+
+  shipmentCode?: string;
+
+  shipmentName?: string;
+
+  shipmentNumber?: string;
+
+  confirmShipmentNumber?: string;
+
+  officeInChargeName?: string;
+
+  assigneeName?: string;
+
+  customerName?: string;
+
+  shipmentTermCode?: string;
+
+  /** Format: double */
+  totalCommissionInUsds?: number;
+
+  /** Format: double */
+  totalCommissionInPercents?: number;
+
+  /** Format: date-time */
+  laycanFromDate?: string;
+
+  /** Format: date-time */
+  laycanToDate?: string;
+
+  cargoType?: string;
+
+  /** Format: double */
+  cargoQuantity?: number;
+
+  cargoQuantityUnit?: string;
+
+  freightType?: string;
+
+  /** Format: double */
+  freightTotal?: number;
+
+  /** Format: double */
+  freightTotalInUsd?: number;
+
+  /** Format: double */
+  freightRate?: number;
+
+  /** Format: double */
+  demurrageRatePerDayInUsds?: number;
+
+  /** Format: double */
+  despatchRatePerDayInUsds?: number;
+
+  loadingPort?: Array<string>;
+
+  loadingCountry?: Array<string>;
+
+  dischargingPort?: Array<string>;
+
+  dischargingCountry?: Array<string>;
+
+  tradeArea?: string;
+
+  remarks?: string;
+
+  status?: string;
+
+  previousStatus?: string;
+
+  baseCpType?: string;
+
+  vetting?: string;
+
+  currencyCode?: string;
+
+  /** Format: double */
+  usdExchangeRate?: number;
+
+  /** Format: date-time */
+  usdExchangeRateDate?: string;
+
+  demurrageDespatchCurrency?: string;
+
+  /** Format: double */
+  demurrageRatePerDay?: number;
+
+  /** Format: double */
+  despatchRatePerDay?: number;
+
+  /** Format: uuid */
+  invoiceDueDateTermId?: string;
+
+  /** Format: date-time */
+  cpDate?: string;
+
+  /** Format: date-time */
+  bookingDate?: string;
+
+  secondOffice?: string;
+
+  tradeAreaName?: string;
+
+  assigneeId?: string;
+};

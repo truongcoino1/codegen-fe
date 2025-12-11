@@ -6,21 +6,70 @@
  * directly in your application code for type safety.
  */
 
-import type { paths, components } from '../api';
+/**
+ * BioBlendOptionDataStruct from OpenAPI components.schemas
+ */
+export type BioBlendOptionDataStruct = {
+
+  isBiological?: boolean;
+
+  /** Format: uuid */
+  bunkerTypeId?: string;
+
+  bunkerTypeCode?: string;
+
+  /** Format: double */
+  amountInMetricTons?: number;
+
+  /** Format: double */
+  viscosityValue?: number;
+
+  /** Format: double */
+  bunkerEValue?: number;
+
+  /** Format: double */
+  co2EmissionsFactor?: number;
+
+  /** Format: double */
+  ch4EmissionsFactor?: number;
+
+  /** Format: double */
+  n2oEmissionsFactor?: number;
+
+  /** Format: double */
+  lowerCalorificValue?: number;
+
+  /** Format: double */
+  relativeWeightingDensity?: number;
+
+  /** Format: double */
+  co2eqWellToTankValue?: number;
+
+  /** Format: double */
+  co2eqTankToWakeValue?: number;
+
+  /** Format: double */
+  co2eqWellToWakeValue?: number;
+};
 
 /**
- * Response type for POST /BioBlend/CalculateBioBlendOptions
+ * BlendedResult from OpenAPI components.schemas
  */
-export type PostbioblendcalculatebioblendoptionsResponse = paths['/BioBlend/CalculateBioBlendOptions']['post'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type BlendedResult = {
+
+  result?: BioBlendOptionDataStruct;
+
+  options?: Array<BioBlendOptionDataStruct>;
+};
 
 /**
- * Request body type for POST /BioBlend/CalculateBioBlendOptions
+ * BlendedResultApiResponse from OpenAPI components.schemas
  */
-export type PostbioblendcalculatebioblendoptionsBody = paths['/BioBlend/CalculateBioBlendOptions']['post'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type BlendedResultApiResponse = {
 
-// Re-export commonly used schema types from components
-// You can also use types directly from components.schemas, for example:
-// export type { SchemaName } from '../api';
-// 
-// Or extract specific schema types:
-// export type MyDto = components['schemas']['MyDto'];
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: BlendedResult;
+};

@@ -10,7 +10,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { apiKeys } from '../query-keys';
 import type * as Types from '../types/shipments';
 
@@ -25,22 +25,22 @@ type ErrorType = {
  * 
  */
 export function usePostshipments(
-  options?: UseMutationOptions<Types.PostshipmentsResponse, ErrorType, Types.PostshipmentsBody>
+  options?: UseMutationOptions<Types.ShipmentDtoApiResponse, ErrorType, Types.ShipmentCreateDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostshipmentsResponse, ErrorType, Types.PostshipmentsBody>({
-    mutationFn: async (body: Types.PostshipmentsBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.ShipmentCreateDto) => {
       const { data, error } = await apiClient.POST('/Shipments', { body });
       if (error) throw error;
-      return data as Types.PostshipmentsResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.shipments?.all ? apiKeys.shipments.all() : ['api', 'Shipments'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.ShipmentDtoApiResponse, ErrorType, Types.ShipmentCreateDto>>;
 }
 
 /**
@@ -49,19 +49,19 @@ export function usePostshipments(
  */
 export function useGetshipments(
   { shipmentId }: { shipmentId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetshipmentsResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.ShipmentDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetshipmentsResponse>({
+  return useQuery({
     queryKey: apiKeys.shipments?.detail ? apiKeys.shipments.detail(shipmentId) : ['api', '/Shipments/{shipmentId}', { shipmentId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Shipments/{shipmentId}', {
         params: { path: { shipmentId } },
       });
       if (error) throw error;
-      return data as Types.GetshipmentsResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.ShipmentDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -69,18 +69,18 @@ export function useGetshipments(
  * 
  */
 export function usePutshipments(
-  options?: UseMutationOptions<Types.PutshipmentsResponse, ErrorType, { shipmentId: string | number, body: Types.PutshipmentsBody }>
+  options?: UseMutationOptions<Types.ShipmentDtoApiResponse, ErrorType, { shipmentId: string | number, body: Types.ShipmentUpdateDto }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutshipmentsResponse, ErrorType, { shipmentId: string | number, body: Types.PutshipmentsBody }>({
+  return useMutation({
     mutationFn: async ({ shipmentId, body }) => {
       const { data, error } = await apiClient.PUT('/Shipments/{shipmentId}', {
         params: { path: { shipmentId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutshipmentsResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.shipments?.all ? apiKeys.shipments.all() : ['api', 'Shipments'] });
@@ -95,17 +95,17 @@ export function usePutshipments(
  * 
  */
 export function useDeleteshipments(
-  options?: UseMutationOptions<Types.DeleteshipmentsResponse, ErrorType, { shipmentId: string | number }>
+  options?: UseMutationOptions<Types.BooleanApiResponse, ErrorType, { shipmentId: string | number }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.DeleteshipmentsResponse, ErrorType, { shipmentId: string | number }>({
+  return useMutation({
     mutationFn: async ({ shipmentId }) => {
       const { data, error } = await apiClient.DELETE('/Shipments/{shipmentId}', {
         params: { path: { shipmentId } },
       });
       if (error) throw error;
-      return data as Types.DeleteshipmentsResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.shipments?.all ? apiKeys.shipments.all() : ['api', 'Shipments'] });
@@ -120,18 +120,18 @@ export function useDeleteshipments(
  * 
  */
 export function useGetshipmentsrequestid(
-  params?: Types.GetshipmentsrequestidParams,
-  options?: Omit<UseQueryOptions<Types.GetshipmentsrequestidResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  params?: Record<string, any>,
+  options?: Omit<UseQueryOptions<Types.ShipmentDtoApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetshipmentsrequestidResponse>({
+  return useQuery({
     queryKey: apiKeys.shipments?.list ? apiKeys.shipments.list(params) : ['api', '/Shipments/requestId', params],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Shipments/requestId', params ? { params } : undefined);
       if (error) throw error;
-      return data as Types.GetshipmentsrequestidResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.ShipmentDtoApiResponse, ErrorType>>;
 }
 
 /**
@@ -139,18 +139,18 @@ export function useGetshipmentsrequestid(
  * 
  */
 export function useGetshipmentsemailid(
-  params?: Types.GetshipmentsemailidParams,
-  options?: Omit<UseQueryOptions<Types.GetshipmentsemailidResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  params?: Record<string, any>,
+  options?: Omit<UseQueryOptions<Types.ShipmentDtoListApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetshipmentsemailidResponse>({
+  return useQuery({
     queryKey: apiKeys.shipments?.list ? apiKeys.shipments.list(params) : ['api', '/Shipments/emailId', params],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/Shipments/emailId', params ? { params } : undefined);
       if (error) throw error;
-      return data as Types.GetshipmentsemailidResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.ShipmentDtoListApiResponse, ErrorType>>;
 }
 
 /**
@@ -158,22 +158,22 @@ export function useGetshipmentsemailid(
  * 
  */
 export function usePostshipmentssearchold(
-  options?: UseMutationOptions<Types.PostshipmentssearcholdResponse, ErrorType, Types.PostshipmentssearcholdBody>
+  options?: UseMutationOptions<Types.ShipmentReducedDtoPagedResultApiResponse, ErrorType, Types.ShipmentSearchDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostshipmentssearcholdResponse, ErrorType, Types.PostshipmentssearcholdBody>({
-    mutationFn: async (body: Types.PostshipmentssearcholdBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.ShipmentSearchDto) => {
       const { data, error } = await apiClient.POST('/Shipments/SearchOld', { body });
       if (error) throw error;
-      return data as Types.PostshipmentssearcholdResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.shipments?.all ? apiKeys.shipments.all() : ['api', 'Shipments'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.ShipmentReducedDtoPagedResultApiResponse, ErrorType, Types.ShipmentSearchDto>>;
 }
 
 /**
@@ -181,22 +181,22 @@ export function usePostshipmentssearchold(
  * 
  */
 export function usePostshipmentssearch(
-  options?: UseMutationOptions<Types.PostshipmentssearchResponse, ErrorType, Types.PostshipmentssearchBody>
+  options?: UseMutationOptions<Types.ShipmentReducedDtoPagedResultApiResponse, ErrorType, Types.ShipmentSearchNewDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostshipmentssearchResponse, ErrorType, Types.PostshipmentssearchBody>({
-    mutationFn: async (body: Types.PostshipmentssearchBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.ShipmentSearchNewDto) => {
       const { data, error } = await apiClient.POST('/Shipments/Search', { body });
       if (error) throw error;
-      return data as Types.PostshipmentssearchResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.shipments?.all ? apiKeys.shipments.all() : ['api', 'Shipments'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.ShipmentReducedDtoPagedResultApiResponse, ErrorType, Types.ShipmentSearchNewDto>>;
 }
 
 /**
@@ -204,22 +204,22 @@ export function usePostshipmentssearch(
  * 
  */
 export function usePostshipmentsrestrictionssearch(
-  options?: UseMutationOptions<Types.PostshipmentsrestrictionssearchResponse, ErrorType, Types.PostshipmentsrestrictionssearchBody>
+  options?: UseMutationOptions<Types.ShipmentRestrictionDtoPagedResultApiResponse, ErrorType, Types.BaseSearch>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostshipmentsrestrictionssearchResponse, ErrorType, Types.PostshipmentsrestrictionssearchBody>({
-    mutationFn: async (body: Types.PostshipmentsrestrictionssearchBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.BaseSearch) => {
       const { data, error } = await apiClient.POST('/Shipments/{shipmentId}/Restrictions/Search', { body });
       if (error) throw error;
-      return data as Types.PostshipmentsrestrictionssearchResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.shipments?.all ? apiKeys.shipments.all() : ['api', 'Shipments'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.ShipmentRestrictionDtoPagedResultApiResponse, ErrorType, Types.BaseSearch>>;
 }
 
 /**
@@ -227,18 +227,18 @@ export function usePostshipmentsrestrictionssearch(
  * 
  */
 export function usePutshipmentsconfirmvalidation(
-  options?: UseMutationOptions<Types.PutshipmentsconfirmvalidationResponse, ErrorType, { shipmentId: string | number, body: Types.PutshipmentsconfirmvalidationBody }>
+  options?: UseMutationOptions<Types.ValidationResultApiResponse, ErrorType, { shipmentId: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutshipmentsconfirmvalidationResponse, ErrorType, { shipmentId: string | number, body: Types.PutshipmentsconfirmvalidationBody }>({
+  return useMutation({
     mutationFn: async ({ shipmentId, body }) => {
       const { data, error } = await apiClient.PUT('/Shipments/{shipmentId}/ConfirmValidation', {
         params: { path: { shipmentId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutshipmentsconfirmvalidationResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.shipments?.all ? apiKeys.shipments.all() : ['api', 'Shipments'] });
@@ -253,18 +253,18 @@ export function usePutshipmentsconfirmvalidation(
  * 
  */
 export function usePutshipmentsconfirmation(
-  options?: UseMutationOptions<Types.PutshipmentsconfirmationResponse, ErrorType, { shipmentId: string | number, body: Types.PutshipmentsconfirmationBody }>
+  options?: UseMutationOptions<Types.ShipmentDtoApiResponse, ErrorType, { shipmentId: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutshipmentsconfirmationResponse, ErrorType, { shipmentId: string | number, body: Types.PutshipmentsconfirmationBody }>({
+  return useMutation({
     mutationFn: async ({ shipmentId, body }) => {
       const { data, error } = await apiClient.PUT('/Shipments/{shipmentId}/Confirmation', {
         params: { path: { shipmentId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutshipmentsconfirmationResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.shipments?.all ? apiKeys.shipments.all() : ['api', 'Shipments'] });
@@ -279,18 +279,18 @@ export function usePutshipmentsconfirmation(
  * 
  */
 export function usePutshipmentscompletion(
-  options?: UseMutationOptions<Types.PutshipmentscompletionResponse, ErrorType, { shipmentId: string | number, body: Types.PutshipmentscompletionBody }>
+  options?: UseMutationOptions<Types.ShipmentDtoApiResponse, ErrorType, { shipmentId: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutshipmentscompletionResponse, ErrorType, { shipmentId: string | number, body: Types.PutshipmentscompletionBody }>({
+  return useMutation({
     mutationFn: async ({ shipmentId, body }) => {
       const { data, error } = await apiClient.PUT('/Shipments/{shipmentId}/Completion', {
         params: { path: { shipmentId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutshipmentscompletionResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.shipments?.all ? apiKeys.shipments.all() : ['api', 'Shipments'] });
@@ -305,18 +305,18 @@ export function usePutshipmentscompletion(
  * 
  */
 export function usePutshipmentsstatuscorrection(
-  options?: UseMutationOptions<Types.PutshipmentsstatuscorrectionResponse, ErrorType, { shipmentId: string | number, body: Types.PutshipmentsstatuscorrectionBody }>
+  options?: UseMutationOptions<Types.ShipmentDtoApiResponse, ErrorType, { shipmentId: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutshipmentsstatuscorrectionResponse, ErrorType, { shipmentId: string | number, body: Types.PutshipmentsstatuscorrectionBody }>({
+  return useMutation({
     mutationFn: async ({ shipmentId, body }) => {
       const { data, error } = await apiClient.PUT('/Shipments/{shipmentId}/StatusCorrection', {
         params: { path: { shipmentId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutshipmentsstatuscorrectionResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.shipments?.all ? apiKeys.shipments.all() : ['api', 'Shipments'] });
@@ -331,20 +331,20 @@ export function usePutshipmentsstatuscorrection(
  * 
  */
 export function usePostshipmentssendreportemail(
-  options?: UseMutationOptions<Types.PostshipmentssendreportemailResponse, ErrorType, Types.PostshipmentssendreportemailBody>
+  options?: UseMutationOptions<Types.BooleanApiResponse, ErrorType, Types.any>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostshipmentssendreportemailResponse, ErrorType, Types.PostshipmentssendreportemailBody>({
-    mutationFn: async (body: Types.PostshipmentssendreportemailBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.any) => {
       const { data, error } = await apiClient.POST('/Shipments/{shipmentId}/SendReportEmail', { body });
       if (error) throw error;
-      return data as Types.PostshipmentssendreportemailResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.shipments?.all ? apiKeys.shipments.all() : ['api', 'Shipments'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.BooleanApiResponse, ErrorType, Types.any>>;
 }

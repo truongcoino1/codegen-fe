@@ -6,21 +6,143 @@
  * directly in your application code for type safety.
  */
 
-import type { paths, components } from '../api';
+/**
+ * DataLoyRoutesDto from OpenAPI components.schemas
+ */
+export type DataLoyRoutesDto = {
+
+  info?: Info;
+
+  paths?: Array<Path>;
+
+  endpoint?: string;
+};
 
 /**
- * Response type for POST /Routing
+ * DataLoyRoutesDtoApiResponse from OpenAPI components.schemas
  */
-export type PostroutingResponse = paths['/Routing']['post'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type DataLoyRoutesDtoApiResponse = {
+
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: DataLoyRoutesDto;
+};
 
 /**
- * Request body type for POST /Routing
+ * Details from OpenAPI components.schemas
  */
-export type PostroutingBody = paths['/Routing']['post'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type Details = {
 
-// Re-export commonly used schema types from components
-// You can also use types directly from components.schemas, for example:
-// export type { SchemaName } from '../api';
-// 
-// Or extract specific schema types:
-// export type MyDto = components['schemas']['MyDto'];
+  ecadistance?: Array<EcaDistance>;
+
+  hraDistance?: Array<HraDistance>;
+
+  nameDetail?: Array<NameDetail>;
+
+  snapped_points?: Snapped_Points;
+};
+
+/**
+ * DistanceDetail from OpenAPI components.schemas
+ */
+export type DistanceDetail = {
+
+  in_eca?: boolean;
+
+  in_hra?: boolean;
+
+  name?: string;
+
+  /** Format: double */
+  distance?: number;
+
+  from?: Array<number>;
+
+  to?: Array<number>;
+};
+
+/**
+ * EcaDistance from OpenAPI components.schemas
+ */
+export type EcaDistance = {
+
+  /** Format: int32 */
+  fromPoint?: number;
+
+  /** Format: int32 */
+  toPoint?: number;
+
+  distancesDetail?: DistanceDetail;
+};
+
+/**
+ * HraDistance from OpenAPI components.schemas
+ */
+export type HraDistance = {
+
+  /** Format: int32 */
+  fromPoint?: number;
+
+  /** Format: int32 */
+  toPoint?: number;
+
+  distancesDetail?: DistanceDetail;
+};
+
+/**
+ * Info from OpenAPI components.schemas
+ */
+export type Info = {
+
+  copyrights?: Array<string>;
+
+  /** Format: int32 */
+  took?: number;
+};
+
+/**
+ * NameDetail from OpenAPI components.schemas
+ */
+export type NameDetail = {
+
+  /** Format: int32 */
+  fromPoint?: number;
+
+  /** Format: int32 */
+  toPoint?: number;
+
+  location?: string;
+};
+
+/**
+ * Path from OpenAPI components.schemas
+ */
+export type Path = {
+
+  /** Format: float */
+  distance?: number;
+
+  bbox?: Array<number>;
+
+  points?: Points;
+
+  details?: Details;
+};
+
+/**
+ * Points from OpenAPI components.schemas
+ */
+export type Points = {
+
+  coordinates?: Array<Array<number>>;
+};
+
+/**
+ * Snapped_Points from OpenAPI components.schemas
+ */
+export type Snapped_Points = {
+
+  coordinates?: Array<Array<number>>;
+};

@@ -10,7 +10,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { apiKeys } from '../query-keys';
 import type * as Types from '../types/timecharterclaim';
 
@@ -26,19 +26,19 @@ type ErrorType = {
  */
 export function useGettimecharterclaimbelongtovoyage(
   { voyageId }: { voyageId: string | number },
-  options?: Omit<UseQueryOptions<Types.GettimecharterclaimbelongtovoyageResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.TimeCharterClaimDtoListApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GettimecharterclaimbelongtovoyageResponse>({
+  return useQuery({
     queryKey: apiKeys.timecharterclaim?.detail ? apiKeys.timecharterclaim.detail(voyageId) : ['api', '/TimeCharterClaim/BelongToVoyage/{voyageId}', { voyageId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/TimeCharterClaim/BelongToVoyage/{voyageId}', {
         params: { path: { voyageId } },
       });
       if (error) throw error;
-      return data as Types.GettimecharterclaimbelongtovoyageResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.TimeCharterClaimDtoListApiResponse, ErrorType>>;
 }
 
 /**
@@ -46,18 +46,18 @@ export function useGettimecharterclaimbelongtovoyage(
  * 
  */
 export function usePuttimecharterclaimbelongtovoyage(
-  options?: UseMutationOptions<Types.PuttimecharterclaimbelongtovoyageResponse, ErrorType, { voyageId: string | number, body: Types.PuttimecharterclaimbelongtovoyageBody }>
+  options?: UseMutationOptions<Types.BooleanApiResponse, ErrorType, { voyageId: string | number, body: Types.TimeCharterClaimDto }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PuttimecharterclaimbelongtovoyageResponse, ErrorType, { voyageId: string | number, body: Types.PuttimecharterclaimbelongtovoyageBody }>({
+  return useMutation({
     mutationFn: async ({ voyageId, body }) => {
       const { data, error } = await apiClient.PUT('/TimeCharterClaim/BelongToVoyage/{voyageId}', {
         params: { path: { voyageId } },
         body,
       });
       if (error) throw error;
-      return data as Types.PuttimecharterclaimbelongtovoyageResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.timecharterclaim?.all ? apiKeys.timecharterclaim.all() : ['api', 'TimeCharterClaim'] });
@@ -73,17 +73,17 @@ export function usePuttimecharterclaimbelongtovoyage(
  */
 export function useGettimecharterclaimestimatepriceforbunkerplitem(
   { plItemId }: { plItemId: string | number },
-  options?: Omit<UseQueryOptions<Types.GettimecharterclaimestimatepriceforbunkerplitemResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.DecimalApiResponse, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GettimecharterclaimestimatepriceforbunkerplitemResponse>({
+  return useQuery({
     queryKey: apiKeys.timecharterclaim?.detail ? apiKeys.timecharterclaim.detail(plItemId) : ['api', '/TimeCharterClaim/EstimatePriceForBunkerPLItem/{plItemId}', { plItemId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/TimeCharterClaim/EstimatePriceForBunkerPLItem/{plItemId}', {
         params: { path: { plItemId } },
       });
       if (error) throw error;
-      return data as Types.GettimecharterclaimestimatepriceforbunkerplitemResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.DecimalApiResponse, ErrorType>>;
 }

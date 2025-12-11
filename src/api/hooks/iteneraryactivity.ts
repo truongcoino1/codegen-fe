@@ -10,7 +10,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { apiKeys } from '../query-keys';
 import type * as Types from '../types/iteneraryactivity';
 
@@ -25,22 +25,22 @@ type ErrorType = {
  * 
  */
 export function usePostiteneraryactivitysearch(
-  options?: UseMutationOptions<Types.PostiteneraryactivitysearchResponse, ErrorType, Types.PostiteneraryactivitysearchBody>
+  options?: UseMutationOptions<Types.IteneraryActivityDtoPagedResultApiResponse, ErrorType, Types.BaseSearch>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostiteneraryactivitysearchResponse, ErrorType, Types.PostiteneraryactivitysearchBody>({
-    mutationFn: async (body: Types.PostiteneraryactivitysearchBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.BaseSearch) => {
       const { data, error } = await apiClient.POST('/IteneraryActivity/Search', { body });
       if (error) throw error;
-      return data as Types.PostiteneraryactivitysearchResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.iteneraryactivity?.all ? apiKeys.iteneraryactivity.all() : ['api', 'IteneraryActivity'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.IteneraryActivityDtoPagedResultApiResponse, ErrorType, Types.BaseSearch>>;
 }
 
 /**
@@ -48,18 +48,18 @@ export function usePostiteneraryactivitysearch(
  * 
  */
 export function usePutiteneraryactivityundovesselstatus(
-  options?: UseMutationOptions<Types.PutiteneraryactivityundovesselstatusResponse, ErrorType, { itemId: string | number, statusType: string | number, body: Types.PutiteneraryactivityundovesselstatusBody }>
+  options?: UseMutationOptions<Types.unknown, ErrorType, { itemId: string | number, statusType: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutiteneraryactivityundovesselstatusResponse, ErrorType, { itemId: string | number, statusType: string | number, body: Types.PutiteneraryactivityundovesselstatusBody }>({
+  return useMutation({
     mutationFn: async ({ itemId, statusType, body }) => {
       const { data, error } = await apiClient.PUT('/IteneraryActivity/{itemId}/undo-vessel-status/{statusType}', {
         params: { path: { itemId, statusType } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutiteneraryactivityundovesselstatusResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.iteneraryactivity?.all ? apiKeys.iteneraryactivity.all() : ['api', 'IteneraryActivity'] });

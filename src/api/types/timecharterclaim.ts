@@ -6,31 +6,343 @@
  * directly in your application code for type safety.
  */
 
-import type { paths, components } from '../api';
+/**
+ * BooleanApiResponse from OpenAPI components.schemas
+ */
+export type BooleanApiResponse = {
+
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: boolean;
+};
 
 /**
- * Response type for GET /TimeCharterClaim/BelongToVoyage/{voyageId}
+ * DecimalApiResponse from OpenAPI components.schemas
  */
-export type GettimecharterclaimbelongtovoyageResponse = paths['/TimeCharterClaim/BelongToVoyage/{voyageId}']['get'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type DecimalApiResponse = {
+
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  /** Format: double */
+  result?: number;
+};
 
 /**
- * Response type for PUT /TimeCharterClaim/BelongToVoyage/{voyageId}
+ * ProfitAndLossItemDto from OpenAPI components.schemas
  */
-export type PuttimecharterclaimbelongtovoyageResponse = paths['/TimeCharterClaim/BelongToVoyage/{voyageId}']['put'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type ProfitAndLossItemDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: date-time */
+  createdOn?: string;
+
+  createdById?: string;
+
+  createdByName?: string;
+
+  /** Format: date-time */
+  modifiedOn?: string;
+
+  modifiedById?: string;
+
+  modifiedByName?: string;
+
+  tenantId?: string;
+
+  isDeleted?: boolean;
+
+  /** Format: uuid */
+  laytimeId?: string;
+
+  /** Format: uuid */
+  laytimeGroupId?: string;
+
+  /** Format: uuid */
+  timeCharterClaimId?: string;
+
+  /** Format: uuid */
+  estimateId?: string;
+
+  estimateCode?: string;
+
+  /** Format: uuid */
+  voyageId?: string;
+
+  voyageCode?: string;
+
+  /** Format: uuid */
+  shipmentId?: string;
+
+  shipmentCode?: string;
+
+  shipmentNumber?: string;
+
+  shipmentName?: string;
+
+  /** Format: uuid */
+  estimateShipmentId?: string;
+
+  /** Format: uuid */
+  businessPartnerId?: string;
+
+  businessPartnerName?: string;
+
+  /** Format: uuid */
+  shipmentPortId?: string;
+
+  /** Format: uuid */
+  portId?: string;
+
+  /** Format: uuid */
+  estimateShipmentPortId?: string;
+
+  /** Format: uuid */
+  tracingId?: string;
+
+  /** Format: uuid */
+  timeCharterId?: string;
+
+  /** Format: uuid */
+  estimateTcoId?: string;
+
+  /** Format: uuid */
+  shipmentRestrictionId?: string;
+
+  shipmentRestrictionName?: string;
+
+  /** Format: uuid */
+  estimateShipmentRestrictionId?: string;
+
+  type?: string;
+
+  plItemName?: string;
+
+  isCommissionable?: boolean;
+
+  /** Format: uuid */
+  invoiceTypeId?: string;
+
+  invoiceTypeName?: string;
+
+  /** Format: uuid */
+  invoiceId?: string;
+
+  invoiceNo?: string;
+
+  /** Format: uuid */
+  iteneraryItemId?: string;
+
+  /** Format: uuid */
+  estimateIteneraryItemId?: string;
+
+  iteneraryItemPortName?: string;
+
+  /** Format: uuid */
+  bunkerTypeId?: string;
+
+  description?: string;
+
+  paymentBasis?: string;
+
+  /** Format: double */
+  paymentRateInPercents?: number;
+
+  /** Format: double */
+  amountOfUnits?: number;
+
+  nameOfUnit?: string;
+
+  currencyCode?: string;
+
+  /** Format: double */
+  baseValue?: number;
+
+  /** Format: double */
+  valuePerUnit?: number;
+
+  /** Format: double */
+  totalValue?: number;
+
+  /** Format: date-time */
+  usdExchangeRateDate?: string;
+
+  /** Format: double */
+  usdExchangeRate?: number;
+
+  /** Format: double */
+  totalValueInUsds?: number;
+
+  /** Format: uuid */
+  sourceProfitAndLossItemId?: string;
+
+  entityType?: string;
+
+  /** Format: date-time */
+  startDate?: string;
+
+  /** Format: date-time */
+  endDate?: string;
+
+  isExcludedFromPL?: boolean;
+
+  targetInvoiceType?: string;
+
+  /** Format: uuid */
+  targetInvoiceId?: string;
+
+  targetInvoiceNo?: string;
+
+  /** Format: uuid */
+  targetVoyageId?: string;
+
+  targetInvoiceStatus?: string;
+
+  targetInvoices?: Array<TargetInvoiceDto>;
+};
 
 /**
- * Request body type for PUT /TimeCharterClaim/BelongToVoyage/{voyageId}
+ * TargetInvoiceDto from OpenAPI components.schemas
  */
-export type PuttimecharterclaimbelongtovoyageBody = paths['/TimeCharterClaim/BelongToVoyage/{voyageId}']['put'] extends { requestBody: { content: { 'application/json': infer T } } } ? T : never;
+export type TargetInvoiceDto = {
+
+  targetInvoiceType?: string;
+
+  /** Format: uuid */
+  targetInvoiceId?: string;
+
+  targetInvoiceNo?: string;
+
+  /** Format: uuid */
+  targetVoyageId?: string;
+
+  targetInvoiceStatus?: string;
+};
 
 /**
- * Response type for GET /TimeCharterClaim/EstimatePriceForBunkerPLItem/{plItemId}
+ * TimeCharterClaimBunkerDto from OpenAPI components.schemas
  */
-export type GettimecharterclaimestimatepriceforbunkerplitemResponse = paths['/TimeCharterClaim/EstimatePriceForBunkerPLItem/{plItemId}']['get'] extends { responses: { 200: { content: { 'application/json': infer T } } } } ? T : unknown;
+export type TimeCharterClaimBunkerDto = {
 
-// Re-export commonly used schema types from components
-// You can also use types directly from components.schemas, for example:
-// export type { SchemaName } from '../api';
-// 
-// Or extract specific schema types:
-// export type MyDto = components['schemas']['MyDto'];
+  /** Format: uuid */
+  timeCharterClaimId?: string;
+
+  /** Format: uuid */
+  bunkerTypeId?: string;
+
+  /** Format: double */
+  amountAtStart?: number;
+
+  /** Format: double */
+  amountAtEnd?: number;
+};
+
+/**
+ * TimeCharterClaimDto from OpenAPI components.schemas
+ */
+export type TimeCharterClaimDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: date-time */
+  createdOn?: string;
+
+  createdById?: string;
+
+  createdByName?: string;
+
+  /** Format: date-time */
+  modifiedOn?: string;
+
+  modifiedById?: string;
+
+  modifiedByName?: string;
+
+  tenantId?: string;
+
+  isDeleted?: boolean;
+
+  type?: string;
+
+  offHireType?: string;
+
+  status?: string;
+
+  /** Format: int32 */
+  factor?: number;
+
+  /** Format: uuid */
+  voyageId?: string;
+
+  hasPostedTcoInvoice?: boolean;
+
+  timeCharterClaimItems?: Array<TimeCharterClaimItemDto>;
+
+  profitAndLossItems?: Array<ProfitAndLossItemDto>;
+
+  bunkers?: Array<TimeCharterClaimBunkerDto>;
+};
+
+/**
+ * TimeCharterClaimDtoListApiResponse from OpenAPI components.schemas
+ */
+export type TimeCharterClaimDtoListApiResponse = {
+
+  isSuccess?: boolean;
+
+  traceId?: string;
+
+  result?: Array<TimeCharterClaimDto>;
+};
+
+/**
+ * TimeCharterClaimItemDto from OpenAPI components.schemas
+ */
+export type TimeCharterClaimItemDto = {
+
+  /** Format: uuid */
+  id?: string;
+
+  /** Format: date-time */
+  createdOn?: string;
+
+  createdById?: string;
+
+  createdByName?: string;
+
+  /** Format: date-time */
+  modifiedOn?: string;
+
+  modifiedById?: string;
+
+  modifiedByName?: string;
+
+  tenantId?: string;
+
+  isDeleted?: boolean;
+
+  /** Format: uuid */
+  iteneraryItemId?: string;
+
+  timeSetting?: string;
+
+  /** Format: date-time */
+  startDate?: string;
+
+  /** Format: date-time */
+  endDate?: string;
+
+  /** Format: int32 */
+  durationInMinutes?: number;
+
+  /** Format: int32 */
+  sealegDurationInMinutes?: number;
+
+  includedBunkerEvents?: Array<string>;
+};

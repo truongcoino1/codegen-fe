@@ -10,7 +10,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { apiKeys } from '../query-keys';
 import type * as Types from '../types/overwriteshipment';
 
@@ -25,20 +25,20 @@ type ErrorType = {
  * 
  */
 export function usePostoverwriteshipmentoverwritefromestimateshipment(
-  options?: UseMutationOptions<Types.PostoverwriteshipmentoverwritefromestimateshipmentResponse, ErrorType, Types.PostoverwriteshipmentoverwritefromestimateshipmentBody>
+  options?: UseMutationOptions<Types.EstimateShipmentDtoApiResponse, ErrorType, Types.OverwriteShipmentFromEstimateShipmentDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostoverwriteshipmentoverwritefromestimateshipmentResponse, ErrorType, Types.PostoverwriteshipmentoverwritefromestimateshipmentBody>({
-    mutationFn: async (body: Types.PostoverwriteshipmentoverwritefromestimateshipmentBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.OverwriteShipmentFromEstimateShipmentDto) => {
       const { data, error } = await apiClient.POST('/OverwriteShipment/OverwriteFromEstimateShipment', { body });
       if (error) throw error;
-      return data as Types.PostoverwriteshipmentoverwritefromestimateshipmentResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.overwriteshipment?.all ? apiKeys.overwriteshipment.all() : ['api', 'OverwriteShipment'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.EstimateShipmentDtoApiResponse, ErrorType, Types.OverwriteShipmentFromEstimateShipmentDto>>;
 }

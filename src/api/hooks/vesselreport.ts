@@ -10,7 +10,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { apiKeys } from '../query-keys';
 import type * as Types from '../types/vesselreport';
 
@@ -25,22 +25,22 @@ type ErrorType = {
  * 
  */
 export function usePostvesselreportsearch(
-  options?: UseMutationOptions<Types.PostvesselreportsearchResponse, ErrorType, Types.PostvesselreportsearchBody>
+  options?: UseMutationOptions<Types.VesselReportReducedDtoPagedResult, ErrorType, Types.BaseSearch>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvesselreportsearchResponse, ErrorType, Types.PostvesselreportsearchBody>({
-    mutationFn: async (body: Types.PostvesselreportsearchBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.BaseSearch) => {
       const { data, error } = await apiClient.POST('/VesselReport/search', { body });
       if (error) throw error;
-      return data as Types.PostvesselreportsearchResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.vesselreport?.all ? apiKeys.vesselreport.all() : ['api', 'VesselReport'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.VesselReportReducedDtoPagedResult, ErrorType, Types.BaseSearch>>;
 }
 
 /**
@@ -49,19 +49,19 @@ export function usePostvesselreportsearch(
  */
 export function useGetvesselreport(
   { id }: { id: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvesselreportResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.VesselReportCrudDto, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvesselreportResponse>({
+  return useQuery({
     queryKey: apiKeys.vesselreport?.detail ? apiKeys.vesselreport.detail(id) : ['api', '/VesselReport/{id}', { id }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/VesselReport/{id}', {
         params: { path: { id } },
       });
       if (error) throw error;
-      return data as Types.GetvesselreportResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.VesselReportCrudDto, ErrorType>>;
 }
 
 /**
@@ -69,18 +69,18 @@ export function useGetvesselreport(
  * 
  */
 export function usePutvesselreport(
-  options?: UseMutationOptions<Types.PutvesselreportResponse, ErrorType, { id: string | number, body: Types.PutvesselreportBody }>
+  options?: UseMutationOptions<Types.VesselReportCrudDto, ErrorType, { id: string | number, body: Types.VesselReportCrudDto }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutvesselreportResponse, ErrorType, { id: string | number, body: Types.PutvesselreportBody }>({
+  return useMutation({
     mutationFn: async ({ id, body }) => {
       const { data, error } = await apiClient.PUT('/VesselReport/{id}', {
         params: { path: { id } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutvesselreportResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.vesselreport?.all ? apiKeys.vesselreport.all() : ['api', 'VesselReport'] });
@@ -95,22 +95,22 @@ export function usePutvesselreport(
  * 
  */
 export function usePostvesselreport(
-  options?: UseMutationOptions<Types.PostvesselreportResponse, ErrorType, Types.PostvesselreportBody>
+  options?: UseMutationOptions<Types.VesselReportCrudDto, ErrorType, Types.VesselReportCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PostvesselreportResponse, ErrorType, Types.PostvesselreportBody>({
-    mutationFn: async (body: Types.PostvesselreportBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.VesselReportCrudDto) => {
       const { data, error } = await apiClient.POST('/VesselReport', { body });
       if (error) throw error;
-      return data as Types.PostvesselreportResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.vesselreport?.all ? apiKeys.vesselreport.all() : ['api', 'VesselReport'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.VesselReportCrudDto, ErrorType, Types.VesselReportCrudDto>>;
 }
 
 /**
@@ -118,18 +118,18 @@ export function usePostvesselreport(
  * 
  */
 export function usePutvesselreportapprove(
-  options?: UseMutationOptions<Types.PutvesselreportapproveResponse, ErrorType, { id: string | number, body: Types.PutvesselreportapproveBody }>
+  options?: UseMutationOptions<Types.unknown, ErrorType, { id: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutvesselreportapproveResponse, ErrorType, { id: string | number, body: Types.PutvesselreportapproveBody }>({
+  return useMutation({
     mutationFn: async ({ id, body }) => {
       const { data, error } = await apiClient.PUT('/VesselReport/{id}/approve', {
         params: { path: { id } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutvesselreportapproveResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.vesselreport?.all ? apiKeys.vesselreport.all() : ['api', 'VesselReport'] });
@@ -144,18 +144,18 @@ export function usePutvesselreportapprove(
  * 
  */
 export function usePutvesselreportapprovewithoutrecalculatevoyage(
-  options?: UseMutationOptions<Types.PutvesselreportapprovewithoutrecalculatevoyageResponse, ErrorType, { id: string | number, body: Types.PutvesselreportapprovewithoutrecalculatevoyageBody }>
+  options?: UseMutationOptions<Types.unknown, ErrorType, { id: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutvesselreportapprovewithoutrecalculatevoyageResponse, ErrorType, { id: string | number, body: Types.PutvesselreportapprovewithoutrecalculatevoyageBody }>({
+  return useMutation({
     mutationFn: async ({ id, body }) => {
       const { data, error } = await apiClient.PUT('/VesselReport/{id}/approveWithoutRecalculateVoyage', {
         params: { path: { id } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutvesselreportapprovewithoutrecalculatevoyageResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.vesselreport?.all ? apiKeys.vesselreport.all() : ['api', 'VesselReport'] });
@@ -170,22 +170,22 @@ export function usePutvesselreportapprovewithoutrecalculatevoyage(
  * 
  */
 export function usePutvesselreportprocessall(
-  options?: UseMutationOptions<Types.PutvesselreportprocessallResponse, ErrorType, Types.PutvesselreportprocessallBody>
+  options?: UseMutationOptions<Types.VesselReportCrudDto, ErrorType, Types.BaseSearch>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutvesselreportprocessallResponse, ErrorType, Types.PutvesselreportprocessallBody>({
-    mutationFn: async (body: Types.PutvesselreportprocessallBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.BaseSearch) => {
       const { data, error } = await apiClient.PUT('/VesselReport/process-all', { body });
       if (error) throw error;
-      return data as Types.PutvesselreportprocessallResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.vesselreport?.all ? apiKeys.vesselreport.all() : ['api', 'VesselReport'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.VesselReportCrudDto, ErrorType, Types.BaseSearch>>;
 }
 
 /**
@@ -193,22 +193,22 @@ export function usePutvesselreportprocessall(
  * 
  */
 export function usePutvesselreportdraftprocess(
-  options?: UseMutationOptions<Types.PutvesselreportdraftprocessResponse, ErrorType, Types.PutvesselreportdraftprocessBody>
+  options?: UseMutationOptions<Types.VesselReportCrudDto, ErrorType, Types.VesselReportCrudDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutvesselreportdraftprocessResponse, ErrorType, Types.PutvesselreportdraftprocessBody>({
-    mutationFn: async (body: Types.PutvesselreportdraftprocessBody) => {
+  return useMutation({
+    mutationFn: async (body: Types.VesselReportCrudDto) => {
       const { data, error } = await apiClient.PUT('/VesselReport/draft-process', { body });
       if (error) throw error;
-      return data as Types.PutvesselreportdraftprocessResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.vesselreport?.all ? apiKeys.vesselreport.all() : ['api', 'VesselReport'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.VesselReportCrudDto, ErrorType, Types.VesselReportCrudDto>>;
 }
 
 /**
@@ -216,18 +216,18 @@ export function usePutvesselreportdraftprocess(
  * 
  */
 export function usePutvesselreportprocess(
-  options?: UseMutationOptions<Types.PutvesselreportprocessResponse, ErrorType, { id: string | number, body: Types.PutvesselreportprocessBody }>
+  options?: UseMutationOptions<Types.VesselReportCrudDto, ErrorType, { id: string | number, body: Types.any }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.PutvesselreportprocessResponse, ErrorType, { id: string | number, body: Types.PutvesselreportprocessBody }>({
+  return useMutation({
     mutationFn: async ({ id, body }) => {
       const { data, error } = await apiClient.PUT('/VesselReport/{id}/process', {
         params: { path: { id } },
         body,
       });
       if (error) throw error;
-      return data as Types.PutvesselreportprocessResponse;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.vesselreport?.all ? apiKeys.vesselreport.all() : ['api', 'VesselReport'] });
@@ -242,22 +242,22 @@ export function usePutvesselreportprocess(
  * 
  */
 export function usePostvesselreportimportwfosvesselreportbyvoyageidv2(
-  options?: UseMutationOptions<Types.Postvesselreportimportwfosvesselreportbyvoyageidv2Response, ErrorType, Types.Postvesselreportimportwfosvesselreportbyvoyageidv2Body>
+  options?: UseMutationOptions<Types.unknown, ErrorType, Types.ImportWfosVesselReportDto>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.Postvesselreportimportwfosvesselreportbyvoyageidv2Response, ErrorType, Types.Postvesselreportimportwfosvesselreportbyvoyageidv2Body>({
-    mutationFn: async (body: Types.Postvesselreportimportwfosvesselreportbyvoyageidv2Body) => {
+  return useMutation({
+    mutationFn: async (body: Types.ImportWfosVesselReportDto) => {
       const { data, error } = await apiClient.POST('/VesselReport/ImportWfosVesselReportByVoyageIdV2', { body });
       if (error) throw error;
-      return data as Types.Postvesselreportimportwfosvesselreportbyvoyageidv2Response;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: apiKeys.vesselreport?.all ? apiKeys.vesselreport.all() : ['api', 'VesselReport'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.unknown, ErrorType, Types.ImportWfosVesselReportDto>>;
 }
 
 /**
@@ -266,19 +266,19 @@ export function usePostvesselreportimportwfosvesselreportbyvoyageidv2(
  */
 export function useGetvesselreportsyncwfosvesselreportbyvoyageid(
   { voyageId }: { voyageId: string | number },
-  options?: Omit<UseQueryOptions<Types.GetvesselreportsyncwfosvesselreportbyvoyageidResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.VesselReportCrudDto, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvesselreportsyncwfosvesselreportbyvoyageidResponse>({
+  return useQuery({
     queryKey: apiKeys.vesselreport?.detail ? apiKeys.vesselreport.detail(voyageId) : ['api', '/VesselReport/SyncWfosVesselReportByVoyageId/{voyageId}', { voyageId }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/VesselReport/SyncWfosVesselReportByVoyageId/{voyageId}', {
         params: { path: { voyageId } },
       });
       if (error) throw error;
-      return data as Types.GetvesselreportsyncwfosvesselreportbyvoyageidResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.VesselReportCrudDto, ErrorType>>;
 }
 
 /**
@@ -286,16 +286,16 @@ export function useGetvesselreportsyncwfosvesselreportbyvoyageid(
  * 
  */
 export function useGetvesselreporttimezone(
-  params?: Types.GetvesselreporttimezoneParams,
-  options?: Omit<UseQueryOptions<Types.GetvesselreporttimezoneResponse, ErrorType>, 'queryKey' | 'queryFn'>
+  params?: Record<string, any>,
+  options?: Omit<UseQueryOptions<Types.TimeZoneResponseDto, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.GetvesselreporttimezoneResponse>({
+  return useQuery({
     queryKey: apiKeys.vesselreport?.list ? apiKeys.vesselreport.list(params) : ['api', '/VesselReport/timezone', params],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('/VesselReport/timezone', params ? { params } : undefined);
       if (error) throw error;
-      return data as Types.GetvesselreporttimezoneResponse;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.TimeZoneResponseDto, ErrorType>>;
 }

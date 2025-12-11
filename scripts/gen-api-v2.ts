@@ -165,11 +165,16 @@ function generateHookForEndpoint(
   
   const operationName = getOperationName(pathUrl, method, operation.operationId);
   const hookName = `use${toPascalCase(operationName)}`;
-  const typeName = toPascalCase(operationName);
   const hasParams = hasPathParams(pathUrl);
   const pathParams = getPathParams(pathUrl);
   const cleanPath = pathUrl.replace(/^\//, "").split("/")[0];
   const resourceKey = toCamelCase(cleanPath);
+  
+  // Get actual schema names from response/body
+  const responseSchema = operation.responses?.['200']?.content?.['application/json']?.schema;
+  const responseType = getSchemaNameFromRef(responseSchema) || 'unknown';
+  const bodySchema = operation.requestBody?.content?.['application/json']?.schema;
+  const bodyType = getSchemaNameFromRef(bodySchema);
   
   // Type helpers for this specific path
   const pathType = `paths['${pathUrl}']`;
@@ -185,19 +190,19 @@ function generateHookForEndpoint(
  */
 export function ${hookName}(
   { ${pathParams.join(", ")} }: { ${paramsType} },
-  options?: Omit<UseQueryOptions<Types.${typeName}Response, ErrorType>, 'queryKey' | 'queryFn'>
+  options?: Omit<UseQueryOptions<Types.${responseType}, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.${typeName}Response>({
+  return useQuery({
     queryKey: ${apiName}Keys.${resourceKey}?.detail ? ${apiName}Keys.${resourceKey}.detail(${pathParams[0]}) : ['${apiName}', '${pathUrl}', { ${pathParams.join(", ")} }],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('${pathUrl}', {
         params: { path: { ${pathParams.join(", ")} } },
       });
       if (error) throw error;
-      return data as Types.${typeName}Response;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.${responseType}, ErrorType>>;
 }`;
     } else {
       return `
@@ -206,45 +211,47 @@ export function ${hookName}(
  * ${operation.description || ""}
  */
 export function ${hookName}(
-  params?: Types.${typeName}Params,
-  options?: Omit<UseQueryOptions<Types.${typeName}Response, ErrorType>, 'queryKey' | 'queryFn'>
+  params?: Record<string, any>,
+  options?: Omit<UseQueryOptions<Types.${responseType}, ErrorType>, 'queryKey' | 'queryFn'>
 ) {
-  return useQuery<Types.${typeName}Response>({
+  return useQuery({
     queryKey: ${apiName}Keys.${resourceKey}?.list ? ${apiName}Keys.${resourceKey}.list(params) : ['${apiName}', '${pathUrl}', params],
     queryFn: async () => {
       const { data, error } = await apiClient.GET('${pathUrl}', params ? { params } : undefined);
       if (error) throw error;
-      return data as Types.${typeName}Response;
+      return data;
     },
     ...options,
-  });
+  }) as ReturnType<typeof useQuery<Types.${responseType}, ErrorType>>;
 }`;
     }
   } else if (method === 'post') {
+    const bodyTypeName = bodyType || 'any';
     return `
 /**
  * ${operation.summary || `POST ${pathUrl}`}
  * ${operation.description || ""}
  */
 export function ${hookName}(
-  options?: UseMutationOptions<Types.${typeName}Response, ErrorType, Types.${typeName}Body>
+  options?: UseMutationOptions<Types.${responseType}, ErrorType, Types.${bodyTypeName}>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.${typeName}Response, ErrorType, Types.${typeName}Body>({
-    mutationFn: async (body: Types.${typeName}Body) => {
+  return useMutation({
+    mutationFn: async (body: Types.${bodyTypeName}) => {
       const { data, error } = await apiClient.POST('${pathUrl}', { body });
       if (error) throw error;
-      return data as Types.${typeName}Response;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: ${apiName}Keys.${resourceKey}?.all ? ${apiName}Keys.${resourceKey}.all() : ['${apiName}', '${cleanPath}'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.${responseType}, ErrorType, Types.${bodyTypeName}>>;
 }`;
   } else if (method === 'put' || method === 'patch') {
+    const bodyTypeName = bodyType || 'any';
     if (hasParams) {
       const paramsType = pathParams.map(p => `${p}: string | number`).join(", ");
       return `
@@ -253,18 +260,18 @@ export function ${hookName}(
  * ${operation.description || ""}
  */
 export function ${hookName}(
-  options?: UseMutationOptions<Types.${typeName}Response, ErrorType, { ${paramsType}, body: Types.${typeName}Body }>
+  options?: UseMutationOptions<Types.${responseType}, ErrorType, { ${paramsType}, body: Types.${bodyTypeName} }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.${typeName}Response, ErrorType, { ${paramsType}, body: Types.${typeName}Body }>({
+  return useMutation({
     mutationFn: async ({ ${pathParams.join(", ")}, body }) => {
       const { data, error } = await apiClient.${method.toUpperCase()}('${pathUrl}', {
         params: { path: { ${pathParams.join(", ")} } },
         body,
       });
       if (error) throw error;
-      return data as Types.${typeName}Response;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: ${apiName}Keys.${resourceKey}?.all ? ${apiName}Keys.${resourceKey}.all() : ['${apiName}', '${cleanPath}'] });
@@ -280,22 +287,22 @@ export function ${hookName}(
  * ${operation.description || ""}
  */
 export function ${hookName}(
-  options?: UseMutationOptions<Types.${typeName}Response, ErrorType, Types.${typeName}Body>
+  options?: UseMutationOptions<Types.${responseType}, ErrorType, Types.${bodyTypeName}>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.${typeName}Response, ErrorType, Types.${typeName}Body>({
-    mutationFn: async (body: Types.${typeName}Body) => {
+  return useMutation({
+    mutationFn: async (body: Types.${bodyTypeName}) => {
       const { data, error } = await apiClient.${method.toUpperCase()}('${pathUrl}', { body });
       if (error) throw error;
-      return data as Types.${typeName}Response;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: ${apiName}Keys.${resourceKey}?.all ? ${apiName}Keys.${resourceKey}.all() : ['${apiName}', '${cleanPath}'] });
       options?.onSuccess?.(...args);
     },
     ...options,
-  });
+  }) as ReturnType<typeof useMutation<Types.${responseType}, ErrorType, Types.${bodyTypeName}>>;
 }`;
     }
   } else if (method === 'delete') {
@@ -307,17 +314,17 @@ export function ${hookName}(
  * ${operation.description || ""}
  */
 export function ${hookName}(
-  options?: UseMutationOptions<Types.${typeName}Response, ErrorType, { ${paramsType} }>
+  options?: UseMutationOptions<Types.${responseType}, ErrorType, { ${paramsType} }>
 ) {
   const queryClient = useQueryClient();
   
-  return useMutation<Types.${typeName}Response, ErrorType, { ${paramsType} }>({
+  return useMutation({
     mutationFn: async ({ ${pathParams.join(", ")} }) => {
       const { data, error } = await apiClient.DELETE('${pathUrl}', {
         params: { path: { ${pathParams.join(", ")} } },
       });
       if (error) throw error;
-      return data as Types.${typeName}Response;
+      return data;
     },
     onSuccess: (...args) => {
       queryClient.invalidateQueries({ queryKey: ${apiName}Keys.${resourceKey}?.all ? ${apiName}Keys.${resourceKey}.all() : ['${apiName}', '${cleanPath}'] });
@@ -381,14 +388,94 @@ function extractRefsFromSchema(schema: any, refs: Set<string>): void {
   }
 }
 
+function extractAllDependencies(schemaName: string, allSchemas: any, visited = new Set<string>()): Set<string> {
+  if (visited.has(schemaName)) return visited;
+  visited.add(schemaName);
+  
+  const schema = allSchemas[schemaName];
+  if (!schema) return visited;
+  
+  const refs = new Set<string>();
+  extractRefsFromSchema(schema, refs);
+  
+  refs.forEach(refName => {
+    if (!visited.has(refName)) {
+      extractAllDependencies(refName, allSchemas, visited);
+    }
+  });
+  
+  return visited;
+}
+
+function convertSchemaToTypeScript(schema: any, schemaName: string, allSchemas: any, indent = 0): string {
+  const ind = '  '.repeat(indent);
+  
+  if (!schema) return 'unknown';
+  
+  // Handle $ref
+  if (schema.$ref) {
+    return schema.$ref.split('/').pop() || 'unknown';
+  }
+  
+  // Handle array
+  if (schema.type === 'array') {
+    if (schema.items) {
+      const itemType = convertSchemaToTypeScript(schema.items, schemaName, allSchemas, indent);
+      return `Array<${itemType}>`;
+    }
+    return 'Array<unknown>';
+  }
+  
+  // Handle object
+  if (schema.type === 'object' || schema.properties) {
+    const props = schema.properties || {};
+    const required = schema.required || [];
+    const propStrings = Object.entries(props).map(([key, value]: [string, any]) => {
+      const isRequired = required.includes(key);
+      const propType = convertSchemaToTypeScript(value, key, allSchemas, indent + 1);
+      const description = value.description ? `\n${ind}  /** ${value.description} */` : '';
+      const format = value.format ? ` Format: ${value.format}` : '';
+      const comment = description || (format ? `\n${ind}  /**${format} */` : '');
+      return `${comment}\n${ind}  ${key}${isRequired ? '' : '?'}: ${propType};`;
+    });
+    
+    if (propStrings.length === 0) return 'Record<string, unknown>';
+    return `{\n${propStrings.join('\n')}\n${ind}}`;
+  }
+  
+  // Handle primitive types
+  if (schema.type === 'string') return schema.enum ? `'${schema.enum.join("' | '")}'` : 'string';
+  if (schema.type === 'number' || schema.type === 'integer') return 'number';
+  if (schema.type === 'boolean') return 'boolean';
+  if (schema.type === 'null') return 'null';
+  
+  // Handle nullable
+  if (schema.nullable) {
+    const baseType = convertSchemaToTypeScript({ ...schema, nullable: undefined }, schemaName, allSchemas, indent);
+    return `${baseType} | null`;
+  }
+  
+  return 'unknown';
+}
+
+function getSchemaNameFromRef(schema: any): string | null {
+  if (schema?.$ref) {
+    return schema.$ref.split('/').pop() || null;
+  }
+  if (schema?.type === 'array' && schema.items?.$ref) {
+    return schema.items.$ref.split('/').pop() || null;
+  }
+  return null;
+}
+
 function generateTypesForController(
   controllerName: string,
   endpoints: any[],
-  apiName: string
+  apiName: string,
+  spec: any
 ): string {
-  const types: string[] = [];
-  const typeNames = new Set<string>();
   const schemaRefs = new Set<string>();
+  const allSchemas = spec.components?.schemas || {};
   
   // Deduplicate endpoints by path
   const uniqueEndpoints = new Map<string, any>();
@@ -403,46 +490,29 @@ function generateTypesForController(
       const operation = pathItem[method];
       if (!operation) return;
       
-      // Extract schema references
+      // Extract schema references and all their dependencies
       const refs = extractSchemaReferences(operation);
-      refs.forEach(ref => schemaRefs.add(ref));
-      
-      const typeInfo = generateTypesForEndpoint(pathUrl, pathItem, method);
-      if (typeInfo && !typeNames.has(typeInfo.typeName)) {
-        typeNames.add(typeInfo.typeName);
-        
-        // Use components/schemas reference style for better type definitions
-        types.push(`/**
- * Response type for ${method.toUpperCase()} ${pathUrl}
- */
-export type ${typeInfo.typeName}Response = ${typeInfo.responseType};`);
-        
-        // Body type for mutations
-        if (typeInfo.bodyType) {
-          types.push(`/**
- * Request body type for ${method.toUpperCase()} ${pathUrl}
- */
-export type ${typeInfo.typeName}Body = ${typeInfo.bodyType};`);
-        }
-        
-        // Params type for GET without path params
-        if (method === 'get' && !hasPathParams(pathUrl)) {
-          const pathType = `paths['${pathUrl}']`;
-          const methodType = `\${pathType}['${method}']`;
-          types.push(`/**
- * Query parameters type for GET ${pathUrl}
- */
-export type ${typeInfo.typeName}Params = ${methodType} extends { parameters: infer P } ? P : never;`);
-        }
-      }
+      refs.forEach(ref => {
+        // Get all dependencies recursively
+        const allDeps = extractAllDependencies(ref, allSchemas);
+        allDeps.forEach(dep => schemaRefs.add(dep));
+      });
     });
   });
   
-  // Generate schema re-exports
-  const schemaExports = Array.from(schemaRefs)
+  // Generate actual schema type definitions (not re-exports)
+  const schemaTypes = Array.from(schemaRefs)
     .sort()
-    .map(schemaName => `export type ${schemaName} = components['schemas']['${schemaName}'];`)
-    .join('\n');
+    .filter(schemaName => allSchemas[schemaName])
+    .map(schemaName => {
+      const schema = allSchemas[schemaName];
+      const typeDefinition = convertSchemaToTypeScript(schema, schemaName, allSchemas);
+      return `/**
+ * ${schemaName} from OpenAPI components.schemas
+ */
+export type ${schemaName} = ${typeDefinition};`;
+    })
+    .join('\n\n');
   
   const fileContent = `/**
  * ${controllerName} Types
@@ -452,16 +522,7 @@ export type ${typeInfo.typeName}Params = ${methodType} extends { parameters: inf
  * directly in your application code for type safety.
  */
 
-import type { paths, components } from '../${apiName}';
-
-${types.join("\n\n")}
-
-// ============================================
-// Schema Types
-// ============================================
-// Re-exported from components.schemas for convenient access
-
-${schemaExports || '// No schema types found for this controller'}
+${schemaTypes}
 `;
   
   return fileContent;
@@ -526,7 +587,7 @@ import {
   type UseQueryOptions,
   type UseMutationOptions,
 } from '@tanstack/react-query';
-import apiClient from '@/lib/api-client';
+import { apiClient } from '../api-client';
 import { ${apiName}Keys } from '../query-keys';
 import type * as Types from '../types/${kebabController}';
 
@@ -593,17 +654,16 @@ async function main() {
     console.log(`✅ Created output directory: ${fullOutputPath}`);
   }
 
-  // Create API client
-  const apiClientPath = path.join(projectRoot, "src", "lib", "api-client.ts");
-  const apiClientDir = path.dirname(apiClientPath);
+  // Create API client in the output directory
+  const apiClientPath = path.join(fullOutputPath, "api-client.ts");
 
-  if (!fs.existsSync(apiClientDir)) {
-    fs.mkdirSync(apiClientDir, { recursive: true });
-  }
+  const apiClientContent = `/**
+ * API Client
+ * Configured openapi-fetch client with middleware
+ */
 
-  if (!fs.existsSync(apiClientPath)) {
-    const apiClientContent = `import createClient, { type Middleware } from 'openapi-fetch';
-import type { paths } from '@/generated/${apiName}';
+import createClient, { type Middleware } from 'openapi-fetch';
+import type { paths } from './${apiName}';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000';
 
@@ -637,9 +697,8 @@ apiClient.use(errorMiddleware);
 export default apiClient;
 `;
 
-    fs.writeFileSync(apiClientPath, apiClientContent, "utf8");
-    console.log(`✅ Created API client: ${apiClientPath}`);
-  }
+  fs.writeFileSync(apiClientPath, apiClientContent, "utf8");
+  console.log(`✅ Created API client: ${apiClientPath}`);
 
   // Generate TypeScript types
   try {
@@ -710,7 +769,7 @@ ${queryKeys}
         
         controllerGroups.forEach((endpoints, controllerName) => {
           // Generate types file
-          const controllerTypes = generateTypesForController(controllerName, endpoints, apiName);
+          const controllerTypes = generateTypesForController(controllerName, endpoints, apiName, spec);
           const typesFileName = `${toKebabCase(controllerName)}.ts`;
           const typesFilePath = path.join(typesDir, typesFileName);
           
